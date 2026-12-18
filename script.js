@@ -96,7 +96,11 @@ let currentLang = "en";
 let selectedStatus = "Joyfully Attending";
 
 document.getElementById("openCoverBtn").addEventListener("click", () => {
-  document.getElementById("coverScreen").classList.add("hidden");
+  const cover = document.getElementById("coverScreen");
+  cover.classList.add("opening");
+  setTimeout(() => {
+    cover.classList.add("hidden");
+  }, 550);
 });
 
 const tasselBtn = document.getElementById("tasselBtn");
