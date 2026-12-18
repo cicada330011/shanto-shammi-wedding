@@ -23,81 +23,63 @@ body {
   background-size: 26px 26px, 100% 100%;
 }
 
-/* Cover Screen — Book Opening Animation */
-.cover-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: linear-gradient(180deg, #fceef2, #f3dce3);
-  transition: opacity 0.45s ease 0.45s, visibility 0.45s ease 0.45s;
-}
-.cover-screen.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
 .book-stage {
-  width: min(390px, 100%);
+  width: min(370px, 100%);
   perspective: 1800px;
 }
 
 .book-card {
   position: relative;
   width: 100%;
-  border-radius: 8px 18px 18px 8px;
+  border-radius: 10px 18px 18px 10px;
   background: linear-gradient(160deg, #fffdf9 0%, #fbf3ef 100%);
   border: 2px solid var(--gold);
   box-shadow:
-    -6px 0 14px rgba(62, 25, 32, 0.08),
+    inset 14px 0 14px -10px rgba(199, 154, 43, 0.35),
     0 24px 55px rgba(62, 25, 32, 0.18);
-  padding: 16px 16px 16px 26px;
+  padding: 16px 16px 16px 28px;
   transform-origin: left center;
   transform-style: preserve-3d;
   transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease 0.55s;
-  backface-visibility: hidden;
 }
 
-.cover-screen.opening .book-card {
-  transform: rotateY(-120deg);
-  opacity: 0.15;
-}
-
-/* Book Spine on the left */
 .book-spine {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
-  width: 16px;
-  border-radius: 6px 0 0 6px;
-  background: linear-gradient(
-    90deg,
-    rgba(199, 154, 43, 0.25) 0%,
-    rgba(255, 255, 255, 0.7) 48%,
-    rgba(199, 154, 43, 0.22) 100%
-  );
-  border-right: 1px solid rgba(199, 154, 43, 0.4);
+  width: 18px;
+  border-radius: 8px 0 0 8px;
+  background: linear-gradient(90deg, #e5c675 0%, #fff8e6 55%, #d6b056 100%);
+  border-right: 1px solid rgba(199, 154, 43, 0.55);
 }
 
-/* Inner Double Gold Frame */
 .book-inner-frame {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  padding: 36px 20px 34px;
-  border: 1px solid rgba(199, 154, 43, 0.6);
+  padding: 34px 18px 32px;
+  border: 1px solid rgba(199, 154, 43, 0.65);
   border-radius: 10px;
 }
-.book-inner-frame::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(199, 154, 43, 0.32);
-  border-radius: 6px;
-  pointer-events: none;
+
+.date-chip {
+  display: inline-block;
+  padding: 5px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-soft);
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin: 0 0 22px;
+  white-space: nowrap;
+}
+
+.book-inner-frame .pill-gold-btn {
+  width: 100%;
+  max-width: 260px;
 }
 
 .upper-label {
@@ -303,57 +285,51 @@ body {
   color: var(--ink); font-size: 16px; cursor: pointer; font-family: inherit;
 }
 .full-w { width: 100%; margin-top: 10px; }
-
-/* Envelope & Wax Seal — Slide Out & Tuck In */
 .envelope-stage {
   position: relative;
   max-width: 420px;
-  margin: 12px auto 0;
-  padding-top: 6px;
+  margin: 10px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .letter-sheet {
   position: relative;
-  z-index: 1;
+  z-index: 4;
+  width: 94%;
   background: var(--paper);
   border: 1.5px solid var(--gold);
   border-radius: 16px;
-  padding: 20px 18px;
-  /* বন্ধ থাকা অবস্থায় খামের ভেতরে লুকানো থাকে */
-  margin-bottom: -182px;
-  transform: translateY(34px) scale(0.95);
+  padding: 22px 18px;
+  margin-bottom: -175px;
+  transform: translateY(28px) scale(0.96);
   opacity: 0;
   pointer-events: none;
   box-shadow: 0 14px 30px rgba(62, 25, 32, 0.14);
   transition:
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.35s ease,
-    margin-bottom 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    margin-bottom 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .envelope-stage.open .letter-sheet {
-  z-index: 5;
   transform: translateY(0) scale(1);
   opacity: 1;
-  margin-bottom: -24px;
+  margin-bottom: 14px;
   pointer-events: auto;
 }
-
-.letter-head { margin: 0 0 8px; color: var(--gold); font-size: 23px; }
-.letter-body { margin: 0 0 10px; font-size: 16.5px; line-height: 1.55; color: var(--muted); }
-.letter-sign { margin: 0; font-style: italic; font-weight: 700; }
 
 .envelope-shell {
   position: relative;
   z-index: 2;
   width: 100%;
-  height: 196px;
+  height: 185px;
   border-radius: 18px;
   background: var(--blush);
   border: 1.5px solid var(--gold);
   cursor: pointer;
   overflow: hidden;
-  perspective: 900px;
   box-shadow: 0 10px 24px rgba(62, 25, 32, 0.08);
 }
 
@@ -364,13 +340,12 @@ body {
   background: #f2ccd6;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top center;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-  z-index: 4;
+  transition: transform 0.45s ease, opacity 0.35s ease;
+  z-index: 3;
 }
 .envelope-stage.open .flap-top {
   transform: rotateX(180deg);
-  opacity: 0.35;
-  z-index: 1;
+  opacity: 0;
 }
 
 .flap-pocket {
@@ -379,17 +354,17 @@ body {
   height: 64%;
   background: #f7dce3;
   clip-path: polygon(0 100%, 50% 25%, 100% 100%);
-  z-index: 3;
+  z-index: 2;
 }
 
 .wax-seal {
   position: relative;
-  z-index: 5;
+  z-index: 4;
   display: grid;
   place-items: center;
   width: 66px;
   height: 66px;
-  margin: 64px auto 0;
+  margin: 60px auto 0;
   border-radius: 50%;
   background: radial-gradient(circle at 30% 30%, #f0cf75, var(--gold));
   color: #fff;
@@ -398,11 +373,9 @@ body {
   transition: transform 0.35s ease, opacity 0.3s ease;
 }
 .envelope-stage.open .wax-seal {
-  transform: scale(0.7);
   opacity: 0;
-  pointer-events: none;
+  transform: scale(0.7);
 }
-
 .envelope-note {
   margin-top: 10px;
   font-size: 12px;
