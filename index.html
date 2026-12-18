@@ -13,16 +13,21 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Cover Card -->
+  <!-- Cover Card (Book Style) -->
   <div class="cover-screen" id="coverScreen">
-    <div class="book-card">
-      <p class="upper-label" data-i18n="coverTop">WEDDING INVITATION</p>
-      <div class="monogram-ring"><span>S <em class="gold-amp">&amp;</em> S</span></div>
-      <h1 class="cover-names">Shanto &amp; Shammi</h1>
-      <div class="date-chip" data-i18n="coverDate">15 • 01 • 2027</div>
-      <button type="button" class="pill-gold-btn" id="openCoverBtn" data-i18n="openBtn">
-        Tap to Open Invitation →
-      </button>
+    <div class="book-stage">
+      <div class="book-card" id="bookCard">
+        <div class="book-spine" aria-hidden="true"></div>
+        <div class="book-inner-frame">
+          <p class="upper-label" data-i18n="coverTop">WEDDING INVITATION</p>
+          <div class="monogram-ring"><span>S <em class="gold-amp">&amp;</em> S</span></div>
+          <h1 class="cover-names">Shanto &amp; Shammi</h1>
+          <div class="date-chip" data-i18n="coverDate">15 • 01 • 2027</div>
+          <button type="button" class="pill-gold-btn" id="openCoverBtn" data-i18n="openBtn">
+            Tap to Open Invitation →
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
