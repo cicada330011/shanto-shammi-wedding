@@ -1,65 +1,90 @@
 const RSVP_WHATSAPP_NUMBER = "8801641381288"; // '+' ছাড়া নিজের WhatsApp নম্বর দিন
 const WEDDING_DATE = new Date("2027-01-15T14:00:00+06:00").getTime();
 
+document.getElementById("waDisplayNum").textContent = `(${RSVP_WHATSAPP_NUMBER})`;
+
 const I18N = {
   bn: {
-    navHome: "হোম", navStory: "গল্প", navEvents: "অনুষ্ঠান", navRsvp: "RSVP",
-    musicOff: "মিউজিক চালু", musicOn: "মিউজিক বন্ধ",
-    sealTag: "ডিজিটাল আমন্ত্রণপত্র", openBtn: "কার্ড খুলুন",
-    bismillah: "বিসমিল্লাহির রাহমানির রাহিম", eyebrow: "শুভ বিবাহের আমন্ত্রণপত্র",
-    groom: "শান্ত", bride: "শাম্মী",
-    subtitle: "আমাদের জীবনের নতুন অধ্যায়ে আপনাদের আন্তরিক দোয়া ও উপস্থিতি কামনা করছি।",
-    mainDate: "১৫ জানুয়ারি ২০২৭ • দিয়াশুর, বরিশাল",
+    coverTop: "শুভ বিবাহের আমন্ত্রণপত্র", coverDate: "১৫ • ০১ • ২০২৭", openBtn: "আমন্ত্রণপত্র খুলুন →",
+    musicOff: "মিউজিক", musicOn: "বন্ধ",
+    blessingKicker: "উভয় পরিবারের দোয়া ও আশীর্বাদে",
+    brideFull: "শাম্মী আক্তার", daughterOf: "কন্যা", brideParents: "শাম্মীর পিতা ও মাতা",
+    groomFull: "শান্ত ইসলাম", sonOf: "পুত্র", groomParents: "শান্তর পিতা ও মাতা",
+    scrollDown: "নিচে দেখুন ⌄",
+    saveTheDate: "তারিখ সংরক্ষণ", pullTitle: "টেনে তারিখ দেখুন",
+    pullSub: "সিল্ক ট্যাসেল বা কার্ডে ট্যাপ করে বিয়ের শুভ সময় দেখুন।",
+    auspicious: "শুভ লগ্ন", tasselHint: "নিচের ট্যাসেল বা কার্ডে ট্যাপ করুন",
+    shubhoBibaho: "শুভ বিবাহ", weddingBigDate: "১৫ জানুয়ারি ২০২৭ • দুপুর ২:০০টা",
+    muhuratText: "শুক্রবার — শুভ মুহূর্ত", labelVenue: "স্থান:",
+    countingKicker: "প্রতিটি মুহূর্তের অপেক্ষা", countdownTitle: "আমাদের শুভদিন",
     days: "দিন", hours: "ঘণ্টা", mins: "মিনিট", secs: "সেকেন্ড",
-    storyTitle: "আমাদের গল্প",
-    storyText: "দুটি মন, দুটি পরিবার আর অসংখ্য সুন্দর মুহূর্তের মিলনে শুরু হচ্ছে আমাদের নতুন পথচলা। আপনাদের ভালোবাসা ও দোয়াই আমাদের সবচেয়ে বড় উপহার।",
-    art1: "শান্ত ও শাম্মী", art2: "বরিশালের বিয়ে", art3: "ধানমন্ডি রিসিপশন",
-    weddingBadge: "অনুষ্ঠান ১", weddingTitle: "বিয়ে",
-    weddingDate: "১৫ জানুয়ারি ২০২৭", weddingTime: "দুপুর ২:০০টা", weddingVenue: "দিয়াশুর, বরিশাল",
-    recBadge: "অনুষ্ঠান ২", recTitle: "রিসিপশন",
-    recDate: "১৭ জানুয়ারি ২০২৭", recTime: "সন্ধ্যা ৭:০০টা", recVenue: "ধানমন্ডি পার্টি সেন্টার, ঢাকা",
-    labelDate: "তারিখ:", labelTime: "সময়:", labelVenue: "স্থান:",
-    btnMap: "Google Maps", btnCal: "ক্যালেন্ডারে সেভ",
-    rsvpTitle: "উপস্থিতি নিশ্চিত করুন (RSVP)",
-    rsvpDesc: "নিচের ফর্মটি পূরণ করে WhatsApp-এর মাধ্যমে আমাদের জানিয়ে দিন।",
-    labelName: "আপনার নাম", labelStatus: "উপস্থিতি",
-    optYes: "অবশ্যই উপস্থিত থাকব", optMaybe: "সম্ভবত আসব", optNo: "দুঃখিত, আসতে পারব না",
-    labelCount: "মোট অতিথি সংখ্যা", labelNote: "শুভেচ্ছা বার্তা (ঐচ্ছিক)",
-    btnSend: "WhatsApp-এ RSVP পাঠান", btnShare: "কার্ড লিংক কপি", copied: "লিংক কপি হয়েছে!",
-    footer: "সকল আত্মীয়-স্বজন ও শুভাকাঙ্ক্ষীদের আন্তরিক আমন্ত্রণ।"
+    addGcal: "📅 Google Calendar-এ যোগ করুন", downloadIcs: "⬇ .ics ডাউনলোড",
+    formalKicker: "আনুষ্ঠানিক আমন্ত্রণ", openLetter: "আমাদের চিঠি খুলুন",
+    sealSub: "গোল্ড ওয়াক্স সিলে ট্যাপ করে পরিবারের আমন্ত্রণপত্র পড়ুন।",
+    letterHead: "আনন্দ ও কৃতজ্ঞতায়",
+    letterBody: "আমাদের পরিবার আপনাদের উপস্থিতি ও দোয়া কামনা করছে শান্ত ও শাম্মীর বিয়েতে (১৫ জানুয়ারি ২০২৭) এবং রিসিপশনে (১৭ জানুয়ারি ২০২৭)।",
+    letterSign: "ভালোবাসায়, আমাদের পরিবার", tapSeal: "খুলতে সিলে ট্যাপ করুন", tapClose: "বন্ধ করতে সিলে ট্যাপ করুন",
+    celKicker: "বিবাহের আয়োজন", eventsHeading: "অনুষ্ঠানসূচি",
+    cel01: "অনুষ্ঠান ০১", weddingTitle: "বিয়ে",
+    weddingDate: "শুক্রবার, ১৫ জানুয়ারি ২০২৭", weddingTime: "দুপুর ২:০০টা", weddingVenue: "দিয়াশুর, বরিশাল",
+    cel02: "অনুষ্ঠান ০২", recTitle: "রিসিপশন",
+    recDate: "রোববার, ১৭ জানুয়ারি ২০২৭", recTime: "সন্ধ্যা ৭:০০টা", recVenue: "ধানমন্ডি পার্টি সেন্টার, ঢাকা",
+    viewLocation: "📍 লোকেশন দেখুন", venueHeading: "বিয়ের স্থান",
+    venueNote: "ফ্রি হোস্টিংয়ে এম্বেড ম্যাপ অনেক সময় এরর দেয়—সরাসরি Google Maps-এ দিকনির্দেশনা দেখুন।",
+    getDirections: "➤ Google Maps-এ দিকনির্দেশনা",
+    kindlyRespond: "অনুগ্রহ করে জানান", rsvpTitle: "WhatsApp-এ RSVP",
+    rsvpIntro: "আপনাদের উপস্থিতি ও দোয়া আমাদের জন্য সবচেয়ে বড় পাওয়া। WhatsApp-এ নিশ্চিত করুন।",
+    yourNameOpt: "আপনার নাম (ঐচ্ছিক)", attendanceLabel: "উপস্থিতি",
+    choiceYes: "আনন্দে উপস্থিত থাকব", choiceBless: "দোয়া ও শুভকামনা",
+    guestsLabel: "অতিথি সংখ্যা", waBtnText: "RSVP via WhatsApp",
+    copyLink: "কার্ড লিংক কপি করুন", copied: "লিংক কপি হয়েছে!",
+    footerQuote: "এই মিলন হোক অফুরন্ত ভালোবাসা ও আনন্দে ভরা।",
+    footerMeta: "শান্ত ও শাম্মী • শুক্রবার, ১৫ জানুয়ারি ২০২৭"
   },
   en: {
-    navHome: "Home", navStory: "Story", navEvents: "Events", navRsvp: "RSVP",
-    musicOff: "Play Music", musicOn: "Pause Music",
-    sealTag: "Digital Invitation", openBtn: "Open Invitation",
-    bismillah: "Bismillahir Rahmanir Rahim", eyebrow: "Wedding Invitation",
-    groom: "Shanto", bride: "Shammi",
-    subtitle: "We warmly invite you to share our joy and bless the beginning of our new journey.",
-    mainDate: "15 January 2027 • Diashur, Barishal",
-    days: "Days", hours: "Hours", mins: "Minutes", secs: "Seconds",
-    storyTitle: "Our Story",
-    storyText: "Two hearts, two families, and countless cherished moments come together as we begin our forever. Your prayers are our greatest gift.",
-    art1: "Shanto & Shammi", art2: "Barishal Wedding", art3: "Dhanmondi Reception",
-    weddingBadge: "Event 1", weddingTitle: "Wedding Ceremony",
-    weddingDate: "15 January 2027", weddingTime: "2:00 PM", weddingVenue: "Diashur, Barishal",
-    recBadge: "Event 2", recTitle: "Reception",
-    recDate: "17 January 2027", recTime: "7:00 PM", recVenue: "Dhanmondi Party Center, Dhaka",
-    labelDate: "Date:", labelTime: "Time:", labelVenue: "Venue:",
-    btnMap: "Google Maps", btnCal: "Save to Calendar",
-    rsvpTitle: "Confirm Attendance (RSVP)",
-    rsvpDesc: "Fill out the form below to send your response directly via WhatsApp.",
-    labelName: "Your Name", labelStatus: "Attendance",
-    optYes: "Joyfully Attending", optMaybe: "Maybe", optNo: "Regretfully Unable to Attend",
-    labelCount: "Number of Guests", labelNote: "Wishes / Note (Optional)",
-    btnSend: "Send RSVP on WhatsApp", btnShare: "Copy Card Link", copied: "Link copied!",
-    footer: "With love and warm regards to all family and friends."
+    coverTop: "WEDDING INVITATION", coverDate: "15 • 01 • 2027", openBtn: "Tap to Open Invitation →",
+    musicOff: "Music", musicOn: "Pause",
+    blessingKicker: "WITH THE BLESSINGS OF OUR FAMILIES",
+    brideFull: "Shammi Akter", daughterOf: "Daughter of", brideParents: "Mr. & Mrs. Shammi's Parents",
+    groomFull: "Shanto Islam", sonOf: "Son of", groomParents: "Mr. & Mrs. Shanto's Parents",
+    scrollDown: "SCROLL DOWN ⌄",
+    saveTheDate: "SAVE THE DATE", pullTitle: "Pull to Reveal",
+    pullSub: "Gently pull down or tap the silk tassel to unveil our auspicious wedding date.",
+    auspicious: "The Auspicious Date", tasselHint: "Pull down or tap the tassel below",
+    shubhoBibaho: "SHUBHO BIBAHO", weddingBigDate: "15 January 2027 • 2:00 PM",
+    muhuratText: "Friday — Auspicious Muhurat", labelVenue: "Venue:",
+    countingKicker: "COUNTING EVERY MOMENT", countdownTitle: "Until We Say I Do",
+    days: "DAYS", hours: "HOURS", mins: "MINS", secs: "SECS",
+    addGcal: "📅 Add to Google Calendar", downloadIcs: "⬇ Download .ics",
+    formalKicker: "A FORMAL INVITATION", openLetter: "Open Our Letter",
+    sealSub: "Tap the champagne-gold wax seal to open the formal invitation from our families.",
+    letterHead: "With Joy & Gratitude",
+    letterBody: "Our families warmly request the honor of your presence and blessings at the wedding of Shanto & Shammi on Friday, 15 January 2027, followed by the reception on Sunday, 17 January 2027.",
+    letterSign: "With Love, Our Families", tapSeal: "TAP SEAL TO OPEN", tapClose: "TAP SEAL TO CLOSE",
+    celKicker: "WEDDING CELEBRATIONS", eventsHeading: "Events & Schedule",
+    cel01: "CELEBRATION 01", weddingTitle: "Wedding Ceremony",
+    weddingDate: "Friday, 15 January 2027", weddingTime: "2:00 PM", weddingVenue: "Diashur, Barishal",
+    cel02: "CELEBRATION 02", recTitle: "Reception",
+    recDate: "Sunday, 17 January 2027", recTime: "7:00 PM", recVenue: "Dhanmondi Party Center, Dhaka",
+    viewLocation: "📍 View Location", venueHeading: "Wedding Venue",
+    venueNote: "Embedded map APIs often show errors on free hosts—tap below to open live Google Maps directions.",
+    getDirections: "➤ Get Directions on Google Maps",
+    kindlyRespond: "KINDLY RESPOND", rsvpTitle: "RSVP on WhatsApp",
+    rsvpIntro: "Your presence and blessings mean the world to us. Kindly confirm your attendance on WhatsApp.",
+    yourNameOpt: "Your Name (Optional)", attendanceLabel: "Attendance",
+    choiceYes: "Joyfully Attending", choiceBless: "Sending Blessings",
+    guestsLabel: "Guests", waBtnText: "RSVP via WhatsApp",
+    copyLink: "Copy Invitation Link", copied: "Link copied!",
+    footerQuote: "May this union be blessed with endless love & joy.",
+    footerMeta: "Shanto & Shammi • Friday, 15 January 2027"
   }
 };
 
-let currentLang = "bn";
+let currentLang = "en";
+let selectedStatus = "Joyfully Attending";
 
-document.getElementById("openCardBtn").addEventListener("click", () => {
-  document.getElementById("sealOverlay").classList.add("hidden");
+document.getElementById("openCoverBtn").addEventListener("click", () => {
+  document.getElementById("coverScreen").classList.add("hidden");
 });
 
 function applyLanguage(lang) {
@@ -70,14 +95,33 @@ function applyLanguage(lang) {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) el.textContent = dict[key];
   });
-  document.getElementById("langBtn").textContent = lang === "bn" ? "EN" : "বাংলা";
-  updateAudioButtonText();
+  document.getElementById("langBtn").textContent = lang === "en" ? "বাংলা" : "EN";
+  updateAudioBtn();
 }
 
 document.getElementById("langBtn").addEventListener("click", () => {
-  applyLanguage(currentLang === "bn" ? "en" : "bn");
+  applyLanguage(currentLang === "en" ? "bn" : "en");
 });
 
+// Tassel toggle
+const tasselBtn = document.getElementById("tasselBtn");
+function toggleTassel() {
+  const isOpen = tasselBtn.classList.toggle("open");
+  tasselBtn.setAttribute("aria-expanded", String(isOpen));
+}
+tasselBtn.addEventListener("click", toggleTassel);
+document.getElementById("tasselHandle").addEventListener("click", toggleTassel);
+
+// Envelope toggle
+const envelopeStage = document.getElementById("envelopeStage");
+const envelopeNote = document.getElementById("envelopeNote");
+document.getElementById("envelopeToggle").addEventListener("click", (e) => {
+  const isOpen = envelopeStage.classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded", String(isOpen));
+  envelopeNote.textContent = isOpen ? I18N[currentLang].tapClose : I18N[currentLang].tapSeal;
+});
+
+// Countdown
 function updateCountdown() {
   const diff = Math.max(0, WEDDING_DATE - Date.now());
   const d = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -92,20 +136,19 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+// Audio
 const audio = document.getElementById("bgAudio");
 const audioBtn = document.getElementById("audioBtn");
-function updateAudioButtonText() {
-  if (!audioBtn || !audio) return;
+function updateAudioBtn() {
   audioBtn.textContent = audio.paused ? I18N[currentLang].musicOff : I18N[currentLang].musicOn;
 }
-if (audio && audioBtn) {
-  audioBtn.addEventListener("click", () => {
-    if (audio.paused) audio.play().catch(() => {});
-    else audio.pause();
-    updateAudioButtonText();
-  });
-}
+audioBtn.addEventListener("click", () => {
+  if (audio.paused) audio.play().catch(() => {});
+  else audio.pause();
+  updateAudioBtn();
+});
 
+// .ics
 const ICS_EVENTS = {
   wedding: { filename: "shanto-shammi-wedding.ics", summary: "Shanto & Shammi - Wedding Ceremony", location: "Diashur, Barishal", start: "20270115T080000Z", end: "20270115T120000Z" },
   reception: { filename: "shanto-shammi-reception.ics", summary: "Shanto & Shammi - Reception", location: "Dhanmondi Party Center, Dhaka", start: "20270117T130000Z", end: "20270117T170000Z" }
@@ -124,23 +167,32 @@ document.querySelectorAll("[data-ics]").forEach((btn) => {
   });
 });
 
-document.getElementById("rsvpForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = document.getElementById("guestName").value.trim();
-  const status = document.getElementById("guestStatus").value;
-  const guests = document.getElementById("guestCount").value;
-  const note = document.getElementById("guestNote").value.trim();
-  const text = `আসসালামু আলাইকুম! Shanto & Shammi-এর বিয়ের RSVP:\nনাম: ${name}\nউপস্থিতি: ${status}\nসংখ্যা: ${guests}` + (note ? `\nশুভেচ্ছা: ${note}` : "");
-  window.open(`https://wa.me/${RSVP_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+// RSVP choice buttons
+document.querySelectorAll(".choice-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedStatus = btn.getAttribute("data-status");
+  });
 });
 
+// RSVP submit
+document.getElementById("rsvpForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("guestName").value.trim() || "Guest";
+  const guests = document.getElementById("guestCount").value || "1";
+  const msg = `Assalamu Alaikum! RSVP for Shanto & Shammi Wedding:\nName: ${name}\nAttendance: ${selectedStatus}\nGuests: ${guests}`;
+  window.open(`https://wa.me/${RSVP_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+});
+
+// Share link
 document.getElementById("shareBtn").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(window.location.href);
     const btn = document.getElementById("shareBtn");
-    const oldText = btn.textContent;
+    const prev = btn.textContent;
     btn.textContent = I18N[currentLang].copied;
-    setTimeout(() => { btn.textContent = oldText; }, 1800);
+    setTimeout(() => { btn.textContent = prev; }, 1800);
   } catch {
     alert(window.location.href);
   }
