@@ -13,18 +13,33 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Opening Seal Curtain -->
+  <div class="seal-overlay" id="sealOverlay" role="dialog" aria-label="Invitation Cover">
+    <div class="seal-card">
+      <p class="seal-bismillah" data-i18n="bismillah">বিসমিল্লাহির রাহমানির রাহিম</p>
+      <p class="seal-tag" data-i18n="sealTag">ডিজিটাল আমন্ত্রণপত্র</p>
+      <h2 class="seal-names">Shanto &amp; Shammi</h2>
+      <p class="seal-date" data-i18n="mainDate">১৫ জানুয়ারি ২০২৭ • দিয়াশুর, বরিশাল</p>
+      <button type="button" class="seal-btn" id="openCardBtn" data-i18n="openBtn">
+        কার্ড খুলুন
+      </button>
+    </div>
+  </div>
+
   <nav class="nav" aria-label="Primary Navigation">
     <a href="#top" data-i18n="navHome">হোম</a>
+    <a href="#story" data-i18n="navStory">গল্প</a>
     <a href="#events" data-i18n="navEvents">অনুষ্ঠান</a>
     <a href="#rsvp" data-i18n="navRsvp">RSVP</a>
-    <button type="button" id="langBtn" aria-label="Switch Language">EN</button>
+    <button type="button" id="langBtn">EN</button>
     <button type="button" id="audioBtn" data-i18n="musicOff">মিউজিক চালু</button>
   </nav>
 
   <audio id="bgAudio" loop preload="none" src="assets/bg-music.mp3"></audio>
 
   <main class="container" id="top">
-    <section class="hero">
+    <section class="hero frame">
+      <div class="ornament">✦ ❖ ✦</div>
       <p class="bismillah" data-i18n="bismillah">বিসমিল্লাহির রাহমানির রাহিম</p>
       <p class="eyebrow" data-i18n="eyebrow">শুভ বিবাহের আমন্ত্রণপত্র</p>
       <h1 class="names">
@@ -39,103 +54,87 @@
       <div class="date-pill" data-i18n="mainDate">১৫ জানুয়ারি ২০২৭ • দিয়াশুর, বরিশাল</div>
 
       <div class="countdown" aria-label="Countdown">
-        <div class="cd-box">
-          <strong id="cd-days">00</strong>
-          <span data-i18n="days">দিন</span>
-        </div>
-        <div class="cd-box">
-          <strong id="cd-hours">00</strong>
-          <span data-i18n="hours">ঘণ্টা</span>
-        </div>
-        <div class="cd-box">
-          <strong id="cd-mins">00</strong>
-          <span data-i18n="mins">মিনিট</span>
-        </div>
-        <div class="cd-box">
-          <strong id="cd-secs">00</strong>
-          <span data-i18n="secs">সেকেন্ড</span>
-        </div>
+        <div class="cd-box"><strong id="cd-days">00</strong><span data-i18n="days">দিন</span></div>
+        <div class="cd-box"><strong id="cd-hours">00</strong><span data-i18n="hours">ঘণ্টা</span></div>
+        <div class="cd-box"><strong id="cd-mins">00</strong><span data-i18n="mins">মিনিট</span></div>
+        <div class="cd-box"><strong id="cd-secs">00</strong><span data-i18n="secs">সেকেন্ড</span></div>
+      </div>
+    </section>
+
+   <section class="card frame story" id="story">
+      <div class="ornament">❦</div>
+      <h2 data-i18n="storyTitle">আমাদের গল্প</h2>
+      <p data-i18n="storyText">
+        দুটি মন, দুটি পরিবার আর অসংখ্য সুন্দর মুহূর্তের মিলনে শুরু হচ্ছে আমাদের নতুন পথচলা। আপনাদের ভালোবাসা ও দোয়াই আমাদের সবচেয়ে বড় উপহার।
+      </p>
+      <div class="art-grid">
+        <figure class="art-slot">
+          <img src="assets/couple-hero.jpg" alt="Shanto and Shammi" onerror="this.parentElement.classList.add('no-img')" />
+          <figcaption data-i18n="art1">শান্ত ও শাম্মী</figcaption>
+        </figure>
+        <figure class="art-slot">
+          <img src="assets/wedding.jpg" alt="Wedding Ceremony" onerror="this.parentElement.classList.add('no-img')" />
+          <figcaption data-i18n="art2">বরিশালের বিয়ে</figcaption>
+        </figure>
+        <figure class="art-slot">
+          <img src="assets/reception.jpg" alt="Reception" onerror="this.parentElement.classList.add('no-img')" />
+          <figcaption data-i18n="art3">ধানমন্ডি রিসিপশন</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="events" id="events">
-      <article class="card">
+      <article class="card frame">
         <div class="badge" data-i18n="weddingBadge">অনুষ্ঠান ১</div>
         <h2 data-i18n="weddingTitle">বিয়ে</h2>
         <p><strong data-i18n="labelDate">তারিখ:</strong> <span data-i18n="weddingDate">১৫ জানুয়ারি ২০২৭</span></p>
         <p><strong data-i18n="labelTime">সময়:</strong> <span data-i18n="weddingTime">দুপুর ২:০০টা</span></p>
         <p><strong data-i18n="labelVenue">স্থান:</strong> <span data-i18n="weddingVenue">দিয়াশুর, বরিশাল</span></p>
         <div class="btn-row">
-          <a
-            class="btn"
-            target="_blank"
-            rel="noopener"
-            href="https://www.google.com/maps/search/?api=1&query=Diashur+Barishal"
-            data-i18n="btnMap"
-          >Google Maps</a>
-          <button type="button" class="btn btn-outline" data-ics="wedding" data-i18n="btnCal">
-            ক্যালেন্ডারে সেভ
-          </button>
+          <a class="btn" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=Diashur+Barishal" data-i18n="btnMap">Google Maps</a>
+          <button type="button" class="btn btn-outline" data-ics="wedding" data-i18n="btnCal">ক্যালেন্ডারে সেভ</button>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card frame">
         <div class="badge" data-i18n="recBadge">অনুষ্ঠান ২</div>
         <h2 data-i18n="recTitle">রিসিপশন</h2>
         <p><strong data-i18n="labelDate">তারিখ:</strong> <span data-i18n="recDate">১৭ জানুয়ারি ২০২৭</span></p>
         <p><strong data-i18n="labelTime">সময়:</strong> <span data-i18n="recTime">সন্ধ্যা ৭:০০টা</span></p>
         <p><strong data-i18n="labelVenue">স্থান:</strong> <span data-i18n="recVenue">ধানমন্ডি পার্টি সেন্টার, ঢাকা</span></p>
         <div class="btn-row">
-          <a
-            class="btn"
-            target="_blank"
-            rel="noopener"
-            href="https://www.google.com/maps/search/?api=1&query=Dhanmondi+Party+Center+Dhaka"
-            data-i18n="btnMap"
-          >Google Maps</a>
-          <button type="button" class="btn btn-outline" data-ics="reception" data-i18n="btnCal">
-            ক্যালেন্ডারে সেভ
-          </button>
+          <a class="btn" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=Dhanmondi+Party+Center+Dhaka" data-i18n="btnMap">Google Maps</a>
+          <button type="button" class="btn btn-outline" data-ics="reception" data-i18n="btnCal">ক্যালেন্ডারে সেভ</button>
         </div>
       </article>
     </section>
 
-    <section class="card rsvp" id="rsvp">
+    <section class="card frame rsvp" id="rsvp">
+      <div class="ornament">✦</div>
       <h2 data-i18n="rsvpTitle">উপস্থিতি নিশ্চিত করুন (RSVP)</h2>
-      <p class="muted" data-i18n="rsvpDesc">
-        নিচের ফর্মটি পূরণ করে WhatsApp-এর মাধ্যমে আমাদের জানিয়ে দিন।
-      </p>
-
+      <p class="muted" data-i18n="rsvpDesc">নিচের ফর্মটি পূরণ করে WhatsApp-এর মাধ্যমে আমাদের জানিয়ে দিন।</p>
       <form id="rsvpForm">
-        <label>
-          <span data-i18n="labelName">আপনার নাম</span>
+        <label><span data-i18n="labelName">আপনার নাম</span>
           <input id="guestName" type="text" placeholder="যেমন: রাফি আহমেদ" required />
         </label>
-
-        <label>
-          <span data-i18n="labelStatus">উপস্থিতি</span>
+        <label><span data-i18n="labelStatus">উপস্থিতি</span>
           <select id="guestStatus">
             <option value="অবশ্যই উপস্থিত থাকব" data-i18n="optYes">অবশ্যই উপস্থিত থাকব</option>
             <option value="সম্ভবত আসব" data-i18n="optMaybe">সম্ভবত আসব</option>
             <option value="দুঃখিত, আসতে পারব না" data-i18n="optNo">দুঃখিত, আসতে পারব না</option>
           </select>
         </label>
-
-        <label>
-          <span data-i18n="labelCount">মোট অতিথি সংখ্যা</span>
+        <label><span data-i18n="labelCount">মোট অতিথি সংখ্যা</span>
           <input id="guestCount" type="number" min="1" max="20" value="1" required />
         </label>
-
-        <label>
-          <span data-i18n="labelNote">শুভেচ্ছা বার্তা (ঐচ্ছিক)</span>
+        <label><span data-i18n="labelNote">শুভেচ্ছা বার্তা (ঐচ্ছিক)</span>
           <textarea id="guestNote" rows="3" placeholder="দোয়া ও শুভকামনা লিখুন..."></textarea>
         </label>
-
         <div class="btn-row">
           <button class="btn" type="submit" data-i18n="btnSend">WhatsApp-এ RSVP পাঠান</button>
-          <button class="btn btn-outline" type="button" id="shareBtn" data-i18n="btnShare">
-            কার্ড লিংক কপি
-          </button>
+          <button class="btn btn-outline" type="button" id="shareBtn" data-i18n="btnShare">কার্ড লিংক কপি</button>
         </div>
       </form>
     </section>
