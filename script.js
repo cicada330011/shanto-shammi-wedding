@@ -100,7 +100,7 @@ document.getElementById("openCoverBtn").addEventListener("click", () => {
   cover.classList.add("opening");
   setTimeout(() => {
     cover.classList.add("hidden");
-  }, 1100);
+  }, 1150);
 });
 
 const tasselBtn = document.getElementById("tasselBtn");
@@ -162,11 +162,20 @@ document.getElementById("langBtn").addEventListener("click", () => {
 });
 
 const envelopeStage = document.getElementById("envelopeStage");
+const envelopeToggle = document.getElementById("envelopeToggle");
 const envelopeNote = document.getElementById("envelopeNote");
-document.getElementById("envelopeToggle").addEventListener("click", (e) => {
+
+function toggleEnvelope() {
   const isOpen = envelopeStage.classList.toggle("open");
-  e.currentTarget.setAttribute("aria-expanded", String(isOpen));
+  envelopeToggle.setAttribute("aria-expanded", String(isOpen));
   envelopeNote.textContent = isOpen ? I18N[currentLang].tapClose : I18N[currentLang].tapSeal;
+}
+envelopeToggle.addEventListener("click", toggleEnvelope);
+envelopeToggle.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    toggleEnvelope();
+  }
 });
 
 function updateCountdown() {
@@ -226,7 +235,6 @@ document.getElementById("shareBtn").addEventListener("click", async () => {
 const revealTargets = document.querySelectorAll(
   ".block-section, .gold-event-card, .site-footer"
 );
-
 revealTargets.forEach((el) => el.classList.add("reveal-item"));
 
 const revealObserver = new IntersectionObserver(
@@ -238,10 +246,6 @@ const revealObserver = new IntersectionObserver(
       }
     });
   },
-  {
-    threshold: 0.12,
-    rootMargin: "0px 0px -40px 0px"
-  }
+  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
 );
-
 revealTargets.forEach((el) => revealObserver.observe(el));
