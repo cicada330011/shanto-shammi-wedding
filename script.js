@@ -1,4 +1,4 @@
-const RSVP_WHATSAPP_NUMBER = "8801700000000"; // '+' ছাড়া নিজের WhatsApp নম্বর দিন
+const RSVP_WHATSAPP_NUMBER = "8801700000000"; // Replace with your WhatsApp number (no '+' sign)
 const WEDDING_DATE = new Date("2027-01-15T14:00:00+06:00").getTime();
 
 document.getElementById("waDisplayNum").textContent = `(${RSVP_WHATSAPP_NUMBER})`;
@@ -95,7 +95,18 @@ const I18N = {
 let currentLang = "en";
 let selectedStatus = "Joyfully Attending";
 
+const audio = document.getElementById("bgAudio");
+const audioBtn = document.getElementById("audioBtn");
+
+function updateAudioBtn() {
+  audioBtn.textContent = audio.paused ? I18N[currentLang].musicOff : I18N[currentLang].musicOn;
+}
+
+// Start music immediately when opening the invitation, then flip the 3D LOVE book
 document.getElementById("openCoverBtn").addEventListener("click", () => {
+  if (audio && audio.paused) {
+    audio.play().then(updateAudioBtn).catch(() => {});
+  }
   const cover = document.getElementById("coverScreen");
   cover.classList.add("opening");
   setTimeout(() => {
@@ -103,6 +114,7 @@ document.getElementById("openCoverBtn").addEventListener("click", () => {
   }, 1150);
 });
 
+// Pull-to-Reveal Tassel
 const tasselBtn = document.getElementById("tasselBtn");
 const tasselHandle = document.getElementById("tasselHandle");
 const revealStatus = document.getElementById("revealStatus");
@@ -143,6 +155,7 @@ function finishPull() {
 tasselHandle.addEventListener("pointerup", finishPull);
 tasselHandle.addEventListener("pointercancel", finishPull);
 
+// Language Toggle
 function applyLanguage(lang) {
   currentLang = lang;
   document.documentElement.lang = lang;
@@ -161,6 +174,7 @@ document.getElementById("langBtn").addEventListener("click", () => {
   applyLanguage(currentLang === "en" ? "bn" : "en");
 });
 
+// Envelope Toggle
 const envelopeStage = document.getElementById("envelopeStage");
 const envelopeToggle = document.getElementById("envelopeToggle");
 const envelopeNote = document.getElementById("envelopeNote");
@@ -178,6 +192,7 @@ envelopeToggle.addEventListener("keydown", (e) => {
   }
 });
 
+// Countdown Timer
 function updateCountdown() {
   const diff = Math.max(0, WEDDING_DATE - Date.now());
   const d = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -192,17 +207,14 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-const audio = document.getElementById("bgAudio");
-const audioBtn = document.getElementById("audioBtn");
-function updateAudioBtn() {
-  audioBtn.textContent = audio.paused ? I18N[currentLang].musicOff : I18N[currentLang].musicOn;
-}
+// Audio Button Toggle
 audioBtn.addEventListener("click", () => {
   if (audio.paused) audio.play().catch(() => {});
   else audio.pause();
   updateAudioBtn();
 });
 
+// Attendance Selection
 document.querySelectorAll(".choice-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("active"));
@@ -211,6 +223,7 @@ document.querySelectorAll(".choice-btn").forEach((btn) => {
   });
 });
 
+// WhatsApp RSVP Submit
 document.getElementById("rsvpForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("guestName").value.trim() || "Guest";
@@ -219,6 +232,7 @@ document.getElementById("rsvpForm").addEventListener("submit", (e) => {
   window.open(`https://wa.me/${RSVP_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
 
+// Copy Link Button
 document.getElementById("shareBtn").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(window.location.href);
