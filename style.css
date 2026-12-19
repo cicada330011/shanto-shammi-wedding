@@ -1,11 +1,11 @@
 :root {
-  --bg-pink: #f9e9ed;
+  --bg-pink: #fbf4f5;
   --paper: #fffdfb;
-  --blush: #f6dbe2;
-  --ink: #3e1920;
-  --muted: #7a545b;
-  --gold: #c79a2b;
-  --gold-soft: #e7c97a;
+  --blush: #f5dde3;
+  --ink: #4a232d;
+  --muted: #8b606b;
+  --gold: #c78b99;
+  --gold-soft: #e7c6ce;
   --wa: #17b978;
 }
 
@@ -18,22 +18,22 @@ body {
   font-family: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif;
   background-color: var(--bg-pink);
   background-image:
-    radial-gradient(rgba(199, 154, 43, 0.22) 1px, transparent 1px),
-    linear-gradient(180deg, #fceef2 0%, #f6e4e9 55%, #fbf1f3 100%);
+    radial-gradient(rgba(199, 139, 153, 0.22) 1px, transparent 1px),
+    linear-gradient(180deg, #fdf8f9 0%, #f8eef0 55%, #fcf6f7 100%);
   background-size: 26px 26px, 100% 100%;
 }
 
-/* Cover Screen — Large 3D LOVE (Heart) Book Opening */
+/* Cover Screen — Floral Dusty-Rose 3D LOVE Book Opening */
 .cover-screen {
   position: fixed;
   inset: 0;
   z-index: 999;
   display: grid;
   place-items: center;
-  padding: 16px;
+  padding: 14px;
   background:
-    radial-gradient(rgba(199, 154, 43, 0.22) 1px, transparent 1px),
-    linear-gradient(180deg, #fceef2 0%, #f6e4e9 55%, #fbf1f3 100%);
+    radial-gradient(rgba(199, 139, 153, 0.22) 1px, transparent 1px),
+    linear-gradient(180deg, #fdf8f9 0%, #f8eef0 55%, #fcf6f7 100%);
   background-size: 26px 26px, 100% 100%;
   transition: opacity 0.45s ease 0.78s, visibility 0.45s ease 0.78s;
 }
@@ -45,8 +45,8 @@ body {
 
 .love-book-stage {
   position: relative;
-  width: min(470px, 98vw);
-  aspect-ratio: 460 / 430;
+  width: min(520px, 98vw);
+  aspect-ratio: 520 / 480;
   margin: 0 auto;
   perspective: 2200px;
 }
@@ -57,7 +57,7 @@ body {
   border-radius: 48px;
   background: #fffdf9;
   border: 1.5px solid var(--gold-soft);
-  box-shadow: inset 18px 0 24px rgba(62, 25, 32, 0.12), 0 18px 40px rgba(62, 25, 32, 0.12);
+  box-shadow: inset 18px 0 24px rgba(74, 35, 45, 0.1), 0 18px 40px rgba(74, 35, 45, 0.12);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -78,7 +78,7 @@ body {
   transform-origin: left center;
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  filter: drop-shadow(0 22px 38px rgba(62, 25, 32, 0.2));
+  filter: drop-shadow(0 22px 34px rgba(102, 54, 66, 0.18));
   transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease 0.8s;
 }
 .cover-screen.opening .love-book-cover {
@@ -88,13 +88,12 @@ body {
 
 .love-spine {
   position: absolute;
-  left: 14px;
-  top: 78px;
-  bottom: 104px;
-  width: 11px;
+  left: 56px;
+  top: 118px;
+  bottom: 138px;
+  width: 8px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #e5c675 0%, #c79a2b 55%, #a87b16 100%);
-  opacity: 0.75;
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.85), rgba(145, 76, 93, 0.45));
   pointer-events: none;
 }
 
@@ -109,36 +108,62 @@ body {
   display: block;
 }
 
-/* Keep all text safely inside the wide upper/middle area of the heart */
 .love-content {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  padding: 23% 16% 0;
+  justify-content: center;
+  padding: 6% 18% 12%;
   text-align: center;
 }
 
 .upper-label { margin: 0 0 8px; letter-spacing: 2.5px; font-size: 10.5px; color: var(--gold); font-weight: 700; }
-.cover-names { margin: 10px 0 6px; font-size: clamp(24px, 6.2vw, 33px); color: var(--ink); font-weight: 700; line-height: 1.06; white-space: nowrap; }
+.rose-upper {
+  color: rgba(255, 253, 249, 0.92);
+  letter-spacing: 3px;
+  font-size: 11.5px;
+  margin-bottom: 10px;
+}
+.cover-names { margin: 10px 0 6px; font-size: clamp(24px, 6.2vw, 33px); color: var(--ink); font-weight: 700; line-height: 1.06; }
+.rose-names {
+  color: #fffdf9;
+  font-family: "Cormorant Garamond", "Noto Serif Bengali", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(28px, 6.5vw, 38px);
+  font-weight: 600;
+  margin: 4px 0 12px;
+  line-height: 1.05;
+  text-shadow: 0 2px 10px rgba(74, 35, 45, 0.22);
+}
+
 .date-chip {
   display: inline-block;
-  padding: 3px 13px;
+  padding: 4px 14px;
   border-radius: 999px;
   border: 1px solid var(--gold-soft);
-  background: rgba(255, 253, 249, 0.9);
-  font-size: 12px;
+  font-size: 12.5px;
   letter-spacing: 1.6px;
   color: var(--muted);
-  margin: 0 0 11px;
+  margin: 0 0 14px;
   white-space: nowrap;
 }
-.love-content .pill-gold-btn {
-  padding: 9px 16px;
-  font-size: 13.5px;
-  max-width: 210px;
+.rose-date {
+  background: rgba(255, 253, 249, 0.22);
+  border-color: rgba(255, 253, 249, 0.72);
+  color: #fffdf9;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.rose-open-btn {
+  background: #fffdf9 !important;
+  color: #9e5869 !important;
+  border: 1.5px solid rgba(255, 253, 249, 0.9) !important;
+  box-shadow: 0 10px 22px rgba(74, 35, 45, 0.16);
+  padding: 10px 20px !important;
+  font-size: 14.5px !important;
 }
 
 .monogram-ring {
@@ -171,7 +196,7 @@ body {
   padding: 10px 16px;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(199, 154, 43, 0.25);
+  border-bottom: 1px solid rgba(199, 139, 153, 0.25);
 }
 .brand-title { font-size: 15px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .top-actions { display: flex; gap: 6px; }
@@ -216,7 +241,7 @@ body {
   border-radius: 260px 260px 24px 24px;
   padding: 46px 26px 34px;
   text-align: center;
-  box-shadow: 0 14px 36px rgba(62, 25, 32, 0.08);
+  box-shadow: 0 14px 36px rgba(74, 35, 45, 0.08);
 }
 .diamond-mark { color: var(--gold); font-size: 18px; margin-bottom: 6px; }
 .arch-couple { margin: 4px 0 18px; font-size: 38px; color: var(--gold); font-weight: 700; }
@@ -266,7 +291,7 @@ body {
 .tassel-closed p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
 .pink-pill {
   display: inline-block; padding: 5px 14px; border-radius: 999px;
-  background: var(--blush); border: 1px solid rgba(199, 154, 43, 0.35);
+  background: var(--blush); border: 1px solid rgba(199, 139, 153, 0.35);
   color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 1.6px;
 }
 .big-date { display: block; margin: 14px 0 6px; font-size: 28px; color: var(--ink); }
@@ -287,7 +312,7 @@ body {
 .silk-tassel:active { cursor: grabbing; }
 .cord { width: 3px; height: 28px; background: linear-gradient(var(--gold), var(--blush)); }
 .knob { width: 16px; height: 16px; border-radius: 50%; background: var(--gold); }
-.fringe { width: 26px; height: 44px; border-radius: 6px 6px 14px 14px; background: linear-gradient(180deg, var(--gold), #e5be5c); }
+.fringe { width: 26px; height: 44px; border-radius: 6px 6px 14px 14px; background: linear-gradient(180deg, var(--gold), #e4b5c0); }
 .reveal-status { margin: 8px 0 0; font-size: 11.5px; letter-spacing: 2px; color: var(--muted); font-weight: 700; }
 
 /* Countdown */
@@ -304,7 +329,7 @@ body {
 .gold-pill-btn, .pill-gold-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 14px 22px; border-radius: 999px; text-decoration: none; border: 0;
-  background: linear-gradient(180deg, #dcb247, var(--gold));
+  background: linear-gradient(180deg, #d59aa8, #b46f80);
   color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; font-family: inherit;
 }
 .outline-pill-btn {
@@ -331,7 +356,7 @@ body {
   border-radius: 22px;
   border: 1.5px solid var(--gold);
   background: #f8dce3;
-  box-shadow: 0 18px 36px rgba(62, 25, 32, 0.12);
+  box-shadow: 0 18px 36px rgba(74, 35, 45, 0.12);
   cursor: pointer;
   overflow: visible;
   perspective: 1200px;
@@ -357,7 +382,7 @@ body {
   padding: 14px 16px;
   text-align: center;
   z-index: 2;
-  box-shadow: 0 8px 20px rgba(62, 25, 32, 0.1);
+  box-shadow: 0 8px 20px rgba(74, 35, 45, 0.1);
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
 }
@@ -385,7 +410,7 @@ body {
 .env-flap-bottom {
   background: #f9dfe6;
   clip-path: polygon(0 100%, 50% 54%, 100% 100%);
-  box-shadow: inset 0 1px 0 rgba(199, 154, 43, 0.35);
+  box-shadow: inset 0 1px 0 rgba(199, 139, 153, 0.35);
 }
 
 .env-flap-top {
@@ -411,7 +436,7 @@ body {
   border-radius: 50%;
   background: radial-gradient(circle at 30% 25%, #fff2c2 0%, #e5be5c 38%, #c79a2b 72%, #9a6e11 100%);
   border: 3.5px solid #fffdf9;
-  box-shadow: 0 8px 20px rgba(62, 25, 32, 0.25);
+  box-shadow: 0 8px 20px rgba(74, 35, 45, 0.25);
   display: grid;
   place-items: center;
   color: #fff;
@@ -446,7 +471,7 @@ body {
   position: relative; overflow: hidden;
   background: var(--paper); border: 1.5px solid var(--gold);
   border-radius: 20px; padding: 24px 20px; text-align: left;
-  box-shadow: 0 10px 26px rgba(62, 25, 32, 0.06);
+  box-shadow: 0 10px 26px rgba(74, 35, 45, 0.06);
 }
 .card-top-bar { position: absolute; inset: 0 0 auto 0; height: 7px; background: linear-gradient(90deg, var(--blush), var(--gold), var(--blush)); }
 .card-meta-row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
