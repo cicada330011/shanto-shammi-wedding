@@ -1,4 +1,4 @@
-const RSVP_WHATSAPP_NUMBER = "8801700000000"; // Replace with your WhatsApp number (no '+' sign)
+const RSVP_WHATSAPP_NUMBER = "8801641381288"; // Replace with your WhatsApp number (no '+' sign)
 const WEDDING_DATE = new Date("2027-01-15T14:00:00+06:00").getTime();
 
 document.getElementById("waDisplayNum").textContent = `(${RSVP_WHATSAPP_NUMBER})`;
