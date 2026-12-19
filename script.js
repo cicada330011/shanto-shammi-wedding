@@ -100,7 +100,7 @@ document.getElementById("openCoverBtn").addEventListener("click", () => {
   cover.classList.add("opening");
   setTimeout(() => {
     cover.classList.add("hidden");
-  }, 550);
+  }, 1050);
 });
 
 const tasselBtn = document.getElementById("tasselBtn");
