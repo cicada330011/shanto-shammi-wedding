@@ -24,7 +24,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Continuous Falling Hearts, Stars & Sparkles */
+/* Continuous Falling Hearts & Stars (Sides Only) */
 .falling-layer {
   position: fixed;
   inset: 0;
@@ -53,7 +53,7 @@ body {
     opacity: 0.75;
   }
   100% {
-    transform: translate3d(var(--drift-x, 28px), 112vh, 0) rotate(var(--spin, 180deg));
+    transform: translate3d(var(--drift-x, 14px), 112vh, 0) rotate(var(--spin, 180deg));
     opacity: 0;
   }
 }
