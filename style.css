@@ -455,3 +455,18 @@ body {
 .site-footer { text-align: center; padding: 38px 12px 16px; }
 .footer-quote { margin: 20px 0 6px; font-style: italic; font-size: 20px; color: var(--ink); }
 .footer-meta { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* Scroll Reveal Animation (Fade Up) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
