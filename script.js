@@ -146,26 +146,33 @@ const revealObserver = new IntersectionObserver(
 );
 revealTargets.forEach((el) => revealObserver.observe(el));
 
-// Continuous Snowfall-Style Hearts, Stars & Sparkles
+// Continuous Snowfall-Style Hearts & Stars (Left & Right Sides Only, No Yellow Sparkles)
 (function createFallingParticles() {
   const layer = document.getElementById("fallingLayer");
   if (!layer) return;
 
-  const symbols = ["♥", "♡", "✦", "✧", "⋆", "✨"];
-  const colors = ["#d48a9c", "#c78b99", "#e2b2be", "#e6c373", "#f0cad3"];
-  const count = 26;
+  const symbols = ["♥", "♡", "✦", "✧", "⋆"];
+  const colors = ["#d48a9c", "#c78b99", "#e2b2be", "#f0cad3"];
+  const count = 24;
 
   for (let i = 0; i < count; i++) {
     const el = document.createElement("span");
     el.className = "fall-particle";
     el.textContent = symbols[i % symbols.length];
 
-    const left = Math.random() * 100;
-    const size = 10 + Math.random() * 13;
+    // Keep particles strictly on the left or right outer edges
+    const isLeftSide = i % 2 === 0;
+    const left = isLeftSide
+      ? Math.random() * 17
+      : 83 + Math.random() * 15;
+
+    const size = 10 + Math.random() * 12;
     const duration = 8 + Math.random() * 10;
     const delay = -Math.random() * duration;
-    const driftX = (Math.random() - 0.5) * 90;
-    const spin = (Math.random() - 0.5) * 260;
+    const driftX = isLeftSide
+      ? -6 + Math.random() * 24
+      : -24 + Math.random() * 24;
+    const spin = (Math.random() - 0.5) * 240;
 
     el.style.left = `${left}vw`;
     el.style.fontSize = `${size}px`;
