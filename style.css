@@ -23,7 +23,7 @@ body {
   background-size: 26px 26px, 100% 100%;
 }
 
-/* Cover Screen — Centered Book Opening */
+/* Cover Screen — 3D Book Opening */
 .cover-screen {
   position: fixed;
   inset: 0;
@@ -35,7 +35,7 @@ body {
     radial-gradient(rgba(199, 154, 43, 0.22) 1px, transparent 1px),
     linear-gradient(180deg, #fceef2 0%, #f6e4e9 55%, #fbf1f3 100%);
   background-size: 26px 26px, 100% 100%;
-  transition: opacity 0.45s ease 0.45s, visibility 0.45s ease 0.45s;
+  transition: opacity 0.45s ease 0.7s, visibility 0.45s ease 0.7s;
 }
 .cover-screen.hidden {
   opacity: 0;
@@ -44,13 +44,35 @@ body {
 }
 
 .book-stage {
+  position: relative;
   width: min(380px, 100%);
   margin: 0 auto;
-  perspective: 1800px;
+  perspective: 2000px;
 }
+
+.book-inner-page {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px 18px 18px 10px;
+  background: #fffdf9;
+  border: 1.5px solid var(--gold-soft);
+  box-shadow: inset 18px 0 24px rgba(62, 25, 32, 0.12), 0 18px 40px rgba(62, 25, 32, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+}
+.inner-page-kicker { font-size: 10.5px; letter-spacing: 2.2px; color: var(--gold); font-weight: 700; }
+.book-inner-page strong { font-size: 28px; color: var(--ink); }
+.book-inner-page small { font-size: 15px; }
 
 .book-card {
   position: relative;
+  z-index: 2;
   width: 100%;
   border-radius: 10px 18px 18px 10px;
   background: linear-gradient(160deg, #fffdf9 0%, #fbf3ef 100%);
@@ -61,12 +83,13 @@ body {
   padding: 16px 16px 16px 28px;
   transform-origin: left center;
   transform-style: preserve-3d;
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease 0.55s;
+  backface-visibility: hidden;
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease 0.72s;
 }
 
 .cover-screen.opening .book-card {
-  transform: rotateY(-115deg);
-  opacity: 0.15;
+  transform: rotateY(-128deg);
+  opacity: 0;
 }
 
 .book-spine {
@@ -76,7 +99,7 @@ body {
   left: 0;
   width: 18px;
   border-radius: 8px 0 0 8px;
-  background: linear-gradient(90deg, #e5c675 0%, #fff8e6 55%, #d6b056 100%);
+  background: linear-gradient(90deg, #d7b258 0%, #fff8e6 55%, #c79a2b 100%);
   border-right: 1px solid rgba(199, 154, 43, 0.55);
 }
 
