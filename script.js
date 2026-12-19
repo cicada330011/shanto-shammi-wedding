@@ -1,4 +1,4 @@
-const RSVP_WHATSAPP_NUMBER = "8801641381288"; // '+' ছাড়া নিজের WhatsApp নম্বর দিন
+const RSVP_WHATSAPP_NUMBER = "8801700000000"; // '+' ছাড়া নিজের WhatsApp নম্বর দিন
 const WEDDING_DATE = new Date("2027-01-15T14:00:00+06:00").getTime();
 
 document.getElementById("waDisplayNum").textContent = `(${RSVP_WHATSAPP_NUMBER})`;
@@ -59,7 +59,7 @@ const I18N = {
     auspicious: "The Auspicious Date", tasselHint: "Pull down or tap the tassel below",
     nikahBadge: "NIKAH & WALIMAH", weddingBigDate: "15 January 2027 • 2:00 PM",
     muhuratText: "Friday — Nikah & Mubarak", labelVenue: "Venue:",
-    pullHintStatus: "PULL DOWN OR TAP TASSEL",
+    pullHintStatus: "PULL OR TAP TASSEL",
     revealedStatus: "DATE REVEALED! (TAP TO HIDE)",
     countingKicker: "COUNTING EVERY MOMENT", countdownTitle: "Until We Say Qubool",
     days: "DAYS", hours: "HOURS", mins: "MINS", secs: "SECS",
@@ -71,7 +71,7 @@ const I18N = {
     letterSign: "With Warmest Duas, Our Families",
     tapSeal: "TAP ENVELOPE TO OPEN", tapClose: "TAP ENVELOPE TO CLOSE",
     celKicker: "WEDDING CELEBRATIONS", eventsHeading: "Events & Schedule",
-    cel01: "CELEBRATION 01", weddingTitle: "Wedding Ceremony",
+    cel01: "CELEBRATION 01", weddingTitle: "Nikah & Wedding Ceremony",
     weddingDate: "Friday, 15 January 2027", weddingTime: "2:00 PM", weddingVenue: "Diashur, Barishal",
     cel02: "CELEBRATION 02", recTitle: "Reception (Walimah)",
     recDate: "Sunday, 17 January 2027", recTime: "7:00 PM", recVenue: "Dhanmondi Party Center, Dhaka",
@@ -79,7 +79,7 @@ const I18N = {
     venuesHeading: "Wedding & Reception Venues",
     weddingBadgeShort: "WEDDING VENUE", recBadgeShort: "RECEPTION VENUE",
     venueNote: "Tap below to open live Google Maps directions for the Nikah & wedding ceremony.",
-    recVenueNote: "Tap below to open live Google Maps directions for the reception dinner.",
+    recVenueNote: "Tap below to open live Google Maps directions for the Walimah reception.",
     getDirections: "➤ Get Directions on Google Maps",
     kindlyRespond: "KINDLY RESPOND", rsvpTitle: "RSVP on WhatsApp",
     rsvpIntro: "Your presence and duas mean the world to us. Kindly confirm your attendance on WhatsApp.",
@@ -100,7 +100,7 @@ document.getElementById("openCoverBtn").addEventListener("click", () => {
   cover.classList.add("opening");
   setTimeout(() => {
     cover.classList.add("hidden");
-  }, 1050);
+  }, 1100);
 });
 
 const tasselBtn = document.getElementById("tasselBtn");
