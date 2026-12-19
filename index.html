@@ -1,4 +1,19 @@
-<!-- Cover Screen (Floral Dusty-Rose 3D LOVE Book Opening) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shanto &amp; Shammi — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Noto+Serif+Bengali:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Cover Screen: Floral Dusty-Rose 3D LOVE Book Opening -->
   <div class="cover-screen" id="coverScreen">
     <div class="love-book-stage">
       <!-- Inner LOVE/Heart-Shaped Page -->
@@ -114,3 +129,277 @@
       </div>
     </div>
   </div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <span class="brand-title">Shanto &amp; Shammi Wedding Invitation</span>
+    <div class="top-actions">
+      <button type="button" class="mini-btn" id="langBtn">বাংলা</button>
+      <button type="button" class="mini-btn" id="audioBtn" data-i18n="musicOff">Music</button>
+    </div>
+  </header>
+
+  <audio id="bgAudio" loop preload="auto" src="assets/bg-music.mp3"></audio>
+
+  <main class="sheet-wrap" id="top">
+    <!-- 1. Arch Blessing & Couple Block -->
+    <section class="arch-card">
+      <div class="diamond-mark">❖</div>
+      <p class="gold-kicker" data-i18n="blessingKicker">WITH THE BLESSINGS OF OUR FAMILIES</p>
+      <h2 class="arch-couple">Shanto &amp; Shammi</h2>
+
+      <div class="couple-photo-arch">
+        <img src="assets/couple-hero.jpg" alt="Shanto and Shammi" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="person-block">
+        <h3 data-i18n="brideFull">Shammi Akter</h3>
+        <p class="role-italic" data-i18n="daughterOf">Daughter of</p>
+        <p class="parents" data-i18n="brideParents">Mr. &amp; Mrs. Shammi's Parents</p>
+      </div>
+
+      <div class="amp-badge">&amp;</div>
+
+      <div class="person-block">
+        <h3 data-i18n="groomFull">Shanto Islam</h3>
+        <p class="role-italic" data-i18n="sonOf">Son of</p>
+        <p class="parents" data-i18n="groomParents">Mr. &amp; Mrs. Shanto's Parents</p>
+      </div>
+
+      <a href="#revealSection" class="scroll-hint" data-i18n="scrollDown">SCROLL DOWN ⌄</a>
+    </section>
+
+    <!-- 2. Pull to Reveal Tassel Card -->
+    <section class="block-section" id="revealSection">
+      <p class="gold-kicker" data-i18n="saveTheDate">SAVE THE DATE</p>
+      <h2 class="serif-heading" data-i18n="pullTitle">Pull to Reveal</h2>
+      <p class="sub-copy" data-i18n="pullSub">
+        Gently pull down or tap the silk tassel to unveil our auspicious wedding date.
+      </p>
+
+      <div class="tassel-stage" id="tasselStage">
+        <button type="button" class="tassel-card" id="tasselBtn" aria-expanded="false">
+          <div class="tassel-closed">
+            <div class="cal-icon">📅</div>
+            <h3 data-i18n="auspicious">The Auspicious Date</h3>
+            <p data-i18n="tasselHint">Pull down or tap the tassel below</p>
+          </div>
+          <div class="tassel-open">
+            <span class="pink-pill" data-i18n="nikahBadge">NIKAH &amp; WALIMAH</span>
+            <strong class="big-date" data-i18n="weddingBigDate">15 January 2027 • 2:00 PM</strong>
+            <p class="gold-line-text" data-i18n="muhuratText">Friday — Nikah &amp; Mubarak</p>
+            <hr class="hairline" />
+            <p class="venue-line"><strong data-i18n="labelVenue">Venue:</strong> Diashur, Barishal</p>
+          </div>
+        </button>
+
+        <button type="button" class="silk-tassel" id="tasselHandle" aria-label="Pull or tap tassel">
+          <span class="cord"></span>
+          <span class="knob"></span>
+          <span class="fringe"></span>
+        </button>
+        <p class="reveal-status" id="revealStatus" data-i18n="pullHintStatus">PULL OR TAP TASSEL</p>
+      </div>
+    </section>
+
+    <!-- 3. Countdown + Google Calendar -->
+    <section class="block-section">
+      <p class="gold-kicker" data-i18n="countingKicker">COUNTING EVERY MOMENT</p>
+      <h2 class="serif-heading" data-i18n="countdownTitle">Until We Say Qubool</h2>
+      <div class="divider-diamond"><span>◆</span></div>
+
+      <div class="cd-row">
+        <div class="cd-tile"><strong id="cd-days">00</strong><span data-i18n="days">DAYS</span></div>
+        <div class="cd-tile"><strong id="cd-hours">00</strong><span data-i18n="hours">HOURS</span></div>
+        <div class="cd-tile"><strong id="cd-mins">00</strong><span data-i18n="mins">MINS</span></div>
+        <div class="cd-tile"><strong id="cd-secs">00</strong><span data-i18n="secs">SECS</span></div>
+      </div>
+
+      <div class="stack-actions">
+        <a class="gold-pill-btn" target="_blank" rel="noopener"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Shanto+%26+Shammi+Nikah+%26+Wedding&dates=20270115T080000Z/20270115T120000Z&location=Diashur,+Barishal"
+           data-i18n="addGcal">📅 Add to Google Calendar</a>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Envelope & Wax Seal -->
+    <section class="block-section letter-section">
+      <p class="gold-kicker" data-i18n="formalKicker">A FORMAL INVITATION</p>
+      <h2 class="serif-heading" data-i18n="openLetter">Open Our Letter</h2>
+      <p class="sub-copy tight-sub" data-i18n="sealSub">
+        Tap the champagne-gold wax seal to open the formal invitation from our families.
+      </p>
+
+      <div class="envelope-stage" id="envelopeStage">
+        <div class="env-box" id="envelopeToggle" role="button" tabindex="0" aria-expanded="false">
+          <div class="env-back"></div>
+
+          <div class="env-letter">
+            <h3 class="letter-head" data-i18n="letterHead">Bismillahir Rahmanir Rahim</h3>
+            <p class="letter-body" data-i18n="letterBody">
+              With gratitude to Almighty Allah and the prayers of our elders, our families joyfully invite
+              you to grace the Nikah &amp; wedding of <strong>Shanto &amp; Shammi</strong> on
+              <strong>Friday, 15 January 2027</strong> in Diashur, Barishal, and to share in our
+              Walimah reception on <strong>Sunday, 17 January 2027</strong> in Dhanmondi, Dhaka.
+            </p>
+            <p class="letter-sign" data-i18n="letterSign">With Warmest Duas, Our Families</p>
+          </div>
+
+          <div class="env-flap-left"></div>
+          <div class="env-flap-right"></div>
+          <div class="env-flap-bottom"></div>
+          <div class="env-flap-top"></div>
+
+          <div class="env-seal"><span>S ♥ S</span></div>
+        </div>
+        <p class="envelope-note" id="envelopeNote" data-i18n="tapSeal">TAP ENVELOPE TO OPEN</p>
+      </div>
+    </section>
+
+    <!-- 5. Events & Schedule -->
+    <section class="block-section" id="events">
+      <p class="gold-kicker" data-i18n="celKicker">WEDDING CELEBRATIONS</p>
+      <h2 class="serif-heading" data-i18n="eventsHeading">Events &amp; Schedule</h2>
+      <div class="divider-diamond"><span>◆</span></div>
+
+      <div class="event-stack">
+        <article class="gold-event-card">
+          <div class="card-top-bar"></div>
+          <div class="card-meta-row">
+            <span class="pink-pill" data-i18n="cel01">CELEBRATION 01</span>
+            <span class="spark">✨</span>
+          </div>
+          <h3 data-i18n="weddingTitle">Nikah &amp; Wedding Ceremony</h3>
+          <ul class="info-list">
+            <li><span class="ico">📅</span> <strong data-i18n="labelDate">Date:</strong> <span data-i18n="weddingDate">Friday, 15 January 2027</span></li>
+            <li><span class="ico">🕒</span> <strong data-i18n="labelTime">Time:</strong> <span data-i18n="weddingTime">2:00 PM</span></li>
+            <li><span class="ico">📍</span> <strong data-i18n="labelVenue">Venue:</strong> <span data-i18n="weddingVenue">Diashur, Barishal</span></li>
+          </ul>
+          <figure class="event-art">
+            <img src="assets/wedding.jpg" alt="Wedding Ceremony" class="portrait-safe" onerror="this.style.display='none'" />
+          </figure>
+          <div class="card-btns">
+            <a class="view-loc-btn" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/search/?api=1&query=Diashur+Barishal" data-i18n="viewLocation">
+              📍 View Location
+            </a>
+          </div>
+        </article>
+
+        <article class="gold-event-card">
+          <div class="card-top-bar"></div>
+          <div class="card-meta-row">
+            <span class="pink-pill" data-i18n="cel02">CELEBRATION 02</span>
+            <span class="spark">✦</span>
+          </div>
+          <h3 data-i18n="recTitle">Reception (Walimah)</h3>
+          <ul class="info-list">
+            <li><span class="ico">📅</span> <strong data-i18n="labelDate">Date:</strong> <span data-i18n="recDate">Sunday, 17 January 2027</span></li>
+            <li><span class="ico">🕒</span> <strong data-i18n="labelTime">Time:</strong> <span data-i18n="recTime">7:00 PM</span></li>
+            <li><span class="ico">📍</span> <strong data-i18n="labelVenue">Venue:</strong> <span data-i18n="recVenue">Dhanmondi Party Center, Dhaka</span></li>
+          </ul>
+          <figure class="event-art">
+            <img src="assets/reception.jpg" alt="Reception" class="portrait-safe" onerror="this.style.display='none'" />
+          </figure>
+          <div class="card-btns">
+            <a class="view-loc-btn" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/search/?api=1&query=Dhanmondi+Party+Center+Dhaka" data-i18n="viewLocation">
+              📍 View Location
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Venues: Wedding & Reception -->
+    <section class="block-section">
+      <h2 class="serif-heading" data-i18n="venuesHeading">Wedding &amp; Reception Venues</h2>
+      <div class="divider-diamond"><span>◆</span></div>
+
+      <div class="event-stack">
+        <div class="gold-event-card venue-card">
+          <span class="pink-pill" data-i18n="weddingBadgeShort">WEDDING VENUE</span>
+          <h3 data-i18n="weddingVenue">Diashur, Barishal</h3>
+          <p class="sub-copy" data-i18n="venueNote">
+            Tap below to open live Google Maps directions for the Nikah &amp; wedding ceremony.
+          </p>
+          <a class="gold-pill-btn wide-btn" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/dir/?api=1&destination=Diashur+Barishal" data-i18n="getDirections">
+            ➤ Get Directions on Google Maps
+          </a>
+        </div>
+
+        <div class="gold-event-card venue-card">
+          <span class="pink-pill" data-i18n="recBadgeShort">RECEPTION VENUE</span>
+          <h3 data-i18n="recVenue">Dhanmondi Party Center, Dhaka</h3>
+          <p class="sub-copy" data-i18n="recVenueNote">
+            Tap below to open live Google Maps directions for the Walimah reception.
+          </p>
+          <a class="gold-pill-btn wide-btn" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/dir/?api=1&destination=Dhanmondi+Party+Center+Dhaka" data-i18n="getDirections">
+            ➤ Get Directions on Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. RSVP on WhatsApp -->
+    <section class="block-section" id="rsvp">
+      <p class="gold-kicker" data-i18n="kindlyRespond">KINDLY RESPOND</p>
+      <h2 class="serif-heading" data-i18n="rsvpTitle">RSVP on WhatsApp</h2>
+      <div class="divider-diamond"><span>◆</span></div>
+
+      <form class="gold-event-card rsvp-card" id="rsvpForm">
+        <p class="rsvp-intro" data-i18n="rsvpIntro">
+          Your presence and duas mean the world to us. Kindly confirm your attendance on WhatsApp.
+        </p>
+
+        <label class="field-label">
+          <span data-i18n="yourNameOpt">Your Name (Optional)</span>
+          <input id="guestName" type="text" placeholder="e.g., Mr. &amp; Mrs. Rahman" />
+        </label>
+
+        <div class="field-label">
+          <span data-i18n="attendanceLabel">Attendance</span>
+          <div class="choice-row" role="radiogroup" aria-label="Attendance">
+            <button type="button" class="choice-btn active" data-status="Joyfully Attending" data-i18n="choiceYes">
+              Joyfully Attending
+            </button>
+            <button type="button" class="choice-btn" data-status="Sending Blessings" data-i18n="choiceBless">
+              Sending Duas
+            </button>
+          </div>
+        </div>
+
+        <label class="field-label">
+          <span data-i18n="guestsLabel">Guests</span>
+          <input id="guestCount" type="number" min="1" max="20" value="1" />
+        </label>
+
+        <button type="submit" class="wa-btn" id="waSubmitBtn">
+          <span class="wa-ico">💬</span>
+          <span data-i18n="waBtnText">RSVP via WhatsApp</span>
+          <span class="wa-num" id="waDisplayNum"></span>
+        </button>
+
+        <button type="button" class="outline-pill-btn full-w" id="shareBtn" data-i18n="copyLink">
+          Copy Invitation Link
+        </button>
+      </form>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer class="site-footer">
+      <div class="monogram-ring small"><span>S <em class="gold-amp">&amp;</em> S</span></div>
+      <p class="footer-quote" data-i18n="footerQuote">
+        May Allah bless this union with endless barakah, love &amp; joy.
+      </p>
+      <p class="footer-meta" data-i18n="footerMeta">
+        Shanto &amp; Shammi • Friday, 15 January 2027
+      </p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
