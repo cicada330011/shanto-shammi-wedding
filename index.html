@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Cover Screen (3D LOVE / Heart Book Opening) -->
+  <!-- Cover Screen (Floral Dusty-Rose 3D LOVE Book Opening) -->
   <div class="cover-screen" id="coverScreen">
     <div class="love-book-stage">
       <div class="love-book-inner" aria-hidden="true">
@@ -25,38 +25,85 @@
       <div class="love-book-cover" id="bookCard">
         <div class="love-spine" aria-hidden="true"></div>
         <div class="love-shape-wrap">
-          <svg class="love-svg" viewBox="0 0 460 430" aria-hidden="true">
+          <svg class="love-svg" viewBox="0 0 520 480" aria-hidden="true">
             <defs>
-              <linearGradient id="lovePaperGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fffdf9" />
-                <stop offset="100%" stop-color="#fbf2f4" />
-              </linearGradient>
-              <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#e5c675" />
-                <stop offset="50%" stop-color="#c79a2b" />
-                <stop offset="100%" stop-color="#b4851d" />
+              <linearGradient id="roseHeartGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#d59aa8" />
+                <stop offset="55%" stop-color="#c68393" />
+                <stop offset="100%" stop-color="#b46f80" />
               </linearGradient>
             </defs>
+
+            <!-- Soft Watercolor Floral Wreath Around Heart -->
+            <g opacity="0.88">
+              <ellipse cx="115" cy="120" rx="46" ry="18" transform="rotate(-35 115 120)" fill="#e8c3cc" />
+              <ellipse cx="165" cy="82" rx="44" ry="16" transform="rotate(-15 165 82)" fill="#dfc4cb" />
+              <ellipse cx="260" cy="64" rx="42" ry="15" transform="rotate(8 260 64)" fill="#d6c5ca" />
+              <ellipse cx="355" cy="88" rx="46" ry="17" transform="rotate(28 355 88)" fill="#e5c8d0" />
+              <ellipse cx="416" cy="145" rx="44" ry="16" transform="rotate(52 416 145)" fill="#d4c3c8" />
+              <ellipse cx="428" cy="245" rx="42" ry="15" transform="rotate(75 428 245)" fill="#e7c6ce" />
+              <ellipse cx="378" cy="345" rx="46" ry="16" transform="rotate(42 378 345)" fill="#d8c4ca" />
+              <ellipse cx="318" cy="416" rx="42" ry="15" transform="rotate(22 318 416)" fill="#e5c4cc" />
+              <ellipse cx="196" cy="418" rx="44" ry="15" transform="rotate(-24 196 418)" fill="#d5c2c7" />
+              <ellipse cx="122" cy="345" rx="44" ry="16" transform="rotate(-48 122 345)" fill="#e4c3cb" />
+              <ellipse cx="82" cy="238" rx="42" ry="15" transform="rotate(-76 82 238)" fill="#d4c4c9" />
+
+              <!-- Dusty Rose Blossoms -->
+              <g transform="translate(116 122)">
+                <circle r="14" fill="#c77d8f" opacity="0.7" />
+                <ellipse cx="0" cy="-22" rx="11" ry="20" fill="#cf8697" />
+                <ellipse cx="21" cy="-7" rx="11" ry="20" transform="rotate(72)" fill="#c37789" />
+                <ellipse cx="13" cy="18" rx="11" ry="20" transform="rotate(144)" fill="#d793a3" />
+                <ellipse cx="-13" cy="18" rx="11" ry="20" transform="rotate(216)" fill="#c37789" />
+                <ellipse cx="-21" cy="-7" rx="11" ry="20" transform="rotate(288)" fill="#cf8697" />
+                <circle r="6" fill="#5b2c38" />
+              </g>
+              <g transform="translate(418 242) scale(0.88)">
+                <ellipse cx="0" cy="-22" rx="11" ry="20" fill="#d58d9e" />
+                <ellipse cx="21" cy="-7" rx="11" ry="20" transform="rotate(72)" fill="#c67b8d" />
+                <ellipse cx="13" cy="18" rx="11" ry="20" transform="rotate(144)" fill="#e2b3be" />
+                <ellipse cx="-13" cy="18" rx="11" ry="20" transform="rotate(216)" fill="#c67b8d" />
+                <ellipse cx="-21" cy="-7" rx="11" ry="20" transform="rotate(288)" fill="#d58d9e" />
+                <circle r="5.5" fill="#6d3845" />
+              </g>
+              <g transform="translate(178 398) scale(0.95)">
+                <ellipse cx="0" cy="-22" rx="11" ry="20" fill="#cb7e90" />
+                <ellipse cx="21" cy="-7" rx="11" ry="20" transform="rotate(72)" fill="#be7183" />
+                <ellipse cx="13" cy="18" rx="11" ry="20" transform="rotate(144)" fill="#d894a4" />
+                <ellipse cx="-13" cy="18" rx="11" ry="20" transform="rotate(216)" fill="#be7183" />
+                <ellipse cx="-21" cy="-7" rx="11" ry="20" transform="rotate(288)" fill="#cb7e90" />
+                <circle r="6" fill="#552732" />
+              </g>
+              <g transform="translate(356 368) scale(0.82)">
+                <ellipse cx="0" cy="-22" rx="11" ry="20" fill="#e8c3cc" />
+                <ellipse cx="21" cy="-7" rx="11" ry="20" transform="rotate(72)" fill="#dcb0ba" />
+                <ellipse cx="13" cy="18" rx="11" ry="20" transform="rotate(144)" fill="#f0d2d9" />
+                <ellipse cx="-13" cy="18" rx="11" ry="20" transform="rotate(216)" fill="#dcb0ba" />
+                <ellipse cx="-21" cy="-7" rx="11" ry="20" transform="rotate(288)" fill="#e8c3cc" />
+                <circle r="5" fill="#9e6d79" />
+              </g>
+            </g>
+
+            <!-- Main LOVE Heart -->
             <path
-              d="M230 402 C210 388, 22 268, 22 132 C22 54, 80 14, 142 14 C184 14, 214 38, 230 72 C246 38, 276 14, 318 14 C380 14, 438 54, 438 132 C438 268, 250 388, 230 402 Z"
-              fill="url(#lovePaperGrad)"
-              stroke="url(#goldStroke)"
+              d="M260 434 C236 416, 62 292, 62 162 C62 88, 118 48, 178 48 C218 48, 244 70, 260 102 C276 70, 302 48, 342 48 C402 48, 458 88, 458 162 C458 292, 284 416, 260 434 Z"
+              fill="url(#roseHeartGrad)"
+              stroke="#fffdf9"
               stroke-width="8"
             />
             <path
-              d="M230 378 C214 365, 44 256, 44 134 C44 70, 94 36, 146 36 C180 36, 208 58, 230 96 C252 58, 280 36, 314 36 C366 36, 416 70, 416 134 C416 256, 246 365, 230 378 Z"
+              d="M260 420 C240 405, 76 287, 76 164 C76 98, 126 62, 180 62 C215 62, 240 84, 260 118 C280 84, 305 62, 340 62 C394 62, 444 98, 444 164 C444 287, 280 405, 260 420 Z"
               fill="none"
-              stroke="rgba(199, 154, 43, 0.45)"
+              stroke="rgba(255, 253, 249, 0.75)"
               stroke-width="2.5"
             />
           </svg>
 
           <div class="love-content">
-            <p class="upper-label" data-i18n="coverTop">WEDDING INVITATION</p>
-            <div class="monogram-ring"><span>S <em class="gold-amp">&amp;</em> S</span></div>
-            <h1 class="cover-names">Shanto &amp; Shammi</h1>
-            <div class="date-chip" data-i18n="coverDate">15 • 01 • 2027</div>
-            <button type="button" class="pill-gold-btn" id="openCoverBtn" data-i18n="openBtn">
+            <p class="upper-label rose-upper" data-i18n="coverTop">WEDDING INVITATION</p>
+            <h1 class="cover-names rose-names">Shanto &amp; Shammi</h1>
+            <div class="date-chip rose-date" data-i18n="coverDate">15 • 01 • 2027</div>
+            <button type="button" class="pill-gold-btn rose-open-btn" id="openCoverBtn" data-i18n="openBtn">
               Tap to Open Invitation →
             </button>
           </div>
