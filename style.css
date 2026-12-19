@@ -35,7 +35,7 @@ body {
     radial-gradient(rgba(199, 154, 43, 0.22) 1px, transparent 1px),
     linear-gradient(180deg, #fceef2 0%, #f6e4e9 55%, #fbf1f3 100%);
   background-size: 26px 26px, 100% 100%;
-  transition: opacity 0.45s ease 0.7s, visibility 0.45s ease 0.7s;
+  transition: opacity 0.45s ease 0.75s, visibility 0.45s ease 0.75s;
 }
 .cover-screen.hidden {
   opacity: 0;
@@ -47,7 +47,7 @@ body {
   position: relative;
   width: min(380px, 100%);
   margin: 0 auto;
-  perspective: 2000px;
+  perspective: 2200px;
 }
 
 .book-inner-page {
@@ -84,11 +84,11 @@ body {
   transform-origin: left center;
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease 0.72s;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease 0.78s;
 }
 
 .cover-screen.opening .book-card {
-  transform: rotateY(-128deg);
+  transform: rotateY(-135deg);
   opacity: 0;
 }
 
@@ -135,10 +135,7 @@ body {
   margin: 0 0 22px;
   white-space: nowrap;
 }
-.book-inner-frame .pill-gold-btn {
-  width: 100%;
-  max-width: 260px;
-}
+.book-inner-frame .pill-gold-btn { width: 100%; max-width: 260px; }
 
 .monogram-ring {
   width: 98px;
@@ -287,13 +284,7 @@ body {
 .cord { width: 3px; height: 28px; background: linear-gradient(var(--gold), var(--blush)); }
 .knob { width: 16px; height: 16px; border-radius: 50%; background: var(--gold); }
 .fringe { width: 26px; height: 44px; border-radius: 6px 6px 14px 14px; background: linear-gradient(180deg, var(--gold), #e5be5c); }
-.reveal-status {
-  margin: 8px 0 0;
-  font-size: 11.5px;
-  letter-spacing: 2px;
-  color: var(--muted);
-  font-weight: 700;
-}
+.reveal-status { margin: 8px 0 0; font-size: 11.5px; letter-spacing: 2px; color: var(--muted); font-weight: 700; }
 
 /* Countdown */
 .cd-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
@@ -381,10 +372,7 @@ body {
   transition: transform 0.45s ease, opacity 0.35s ease;
   z-index: 3;
 }
-.envelope-stage.open .flap-top {
-  transform: rotateX(180deg);
-  opacity: 0;
-}
+.envelope-stage.open .flap-top { transform: rotateX(180deg); opacity: 0; }
 .flap-pocket {
   position: absolute;
   inset: auto 0 0 0;
@@ -408,10 +396,7 @@ body {
   box-shadow: 0 6px 16px rgba(62, 25, 32, 0.25);
   transition: transform 0.35s ease, opacity 0.3s ease;
 }
-.envelope-stage.open .wax-seal {
-  opacity: 0;
-  transform: scale(0.7);
-}
+.envelope-stage.open .wax-seal { opacity: 0; transform: scale(0.7); }
 .envelope-note { margin-top: 10px; font-size: 12px; letter-spacing: 2px; color: var(--gold); font-weight: 700; }
 
 /* Events & Cards */
