@@ -13,25 +13,53 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Cover Screen (3D Book Opening) -->
+  <!-- Cover Screen (3D LOVE / Heart Book Opening) -->
   <div class="cover-screen" id="coverScreen">
-    <div class="book-stage">
-      <div class="book-inner-page" aria-hidden="true">
+    <div class="love-book-stage">
+      <div class="love-book-inner" aria-hidden="true">
         <span class="inner-page-kicker">BISMILLAHIR RAHMANIR RAHIM</span>
         <strong>Shanto &amp; Shammi</strong>
         <small>15 Jan 2027 • Diashur, Barishal</small>
       </div>
 
-      <div class="book-card" id="bookCard">
-        <div class="book-spine" aria-hidden="true"></div>
-        <div class="book-inner-frame">
-          <p class="upper-label" data-i18n="coverTop">WEDDING INVITATION</p>
-          <div class="monogram-ring"><span>S <em class="gold-amp">&amp;</em> S</span></div>
-          <h1 class="cover-names">Shanto &amp; Shammi</h1>
-          <div class="date-chip" data-i18n="coverDate">15 • 01 • 2027</div>
-          <button type="button" class="pill-gold-btn" id="openCoverBtn" data-i18n="openBtn">
-            Tap to Open Invitation →
-          </button>
+      <div class="love-book-cover" id="bookCard">
+        <div class="love-spine" aria-hidden="true"></div>
+        <div class="love-shape-wrap">
+          <svg class="love-svg" viewBox="0 0 420 390" aria-hidden="true">
+            <defs>
+              <linearGradient id="lovePaperGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fffdf9" />
+                <stop offset="100%" stop-color="#fbf1f3" />
+              </linearGradient>
+              <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e5c675" />
+                <stop offset="50%" stop-color="#c79a2b" />
+                <stop offset="100%" stop-color="#b4851d" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M210 356 C195 344, 34 244, 34 124 C34 58, 86 20, 140 20 C176 20, 200 40, 210 66 C220 40, 244 20, 280 20 C334 20, 386 58, 386 124 C386 244, 225 344, 210 356 Z"
+              fill="url(#lovePaperGrad)"
+              stroke="url(#goldStroke)"
+              stroke-width="6"
+            />
+            <path
+              d="M210 336 C197 325, 52 234, 52 126 C52 72, 96 38, 142 38 C172 38, 194 56, 210 86 C226 56, 248 38, 278 38 C324 38, 368 72, 368 126 C368 234, 223 325, 210 336 Z"
+              fill="none"
+              stroke="rgba(199, 154, 43, 0.45)"
+              stroke-width="2"
+            />
+          </svg>
+
+          <div class="love-content">
+            <p class="upper-label" data-i18n="coverTop">WEDDING INVITATION</p>
+            <div class="monogram-ring"><span>S <em class="gold-amp">&amp;</em> S</span></div>
+            <h1 class="cover-names">Shanto &amp; Shammi</h1>
+            <div class="date-chip" data-i18n="coverDate">15 • 01 • 2027</div>
+            <button type="button" class="pill-gold-btn" id="openCoverBtn" data-i18n="openBtn">
+              Tap to Open Invitation →
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -129,7 +157,7 @@
       </div>
     </section>
 
-    <!-- 4. Interactive Envelope & Wax Seal -->
+    <!-- 4. Interactive Envelope & Wax Seal (Reference Style) -->
     <section class="block-section letter-section">
       <p class="gold-kicker" data-i18n="formalKicker">A FORMAL INVITATION</p>
       <h2 class="serif-heading" data-i18n="openLetter">Open Our Letter</h2>
@@ -138,22 +166,27 @@
       </p>
 
       <div class="envelope-stage" id="envelopeStage">
-        <div class="letter-sheet" id="letterSheet">
-          <h3 class="letter-head" data-i18n="letterHead">Bismillahir Rahmanir Rahim</h3>
-          <p class="letter-body" data-i18n="letterBody">
-            With gratitude to Almighty Allah and the prayers of our elders, our families joyfully invite
-            you to grace the Nikah &amp; wedding of <strong>Shanto &amp; Shammi</strong> on
-            <strong>Friday, 15 January 2027</strong> in Diashur, Barishal, and to share in our
-            Walimah reception on <strong>Sunday, 17 January 2027</strong> in Dhanmondi, Dhaka.
-          </p>
-          <p class="letter-sign" data-i18n="letterSign">With Warmest Duas, Our Families</p>
-        </div>
+        <div class="env-box" id="envelopeToggle" role="button" tabindex="0" aria-expanded="false">
+          <div class="env-back"></div>
 
-        <button type="button" class="envelope-shell" id="envelopeToggle" aria-expanded="false">
-          <span class="flap-top"></span>
-          <span class="flap-pocket"></span>
-          <span class="wax-seal">S ♥ S</span>
-        </button>
+          <div class="env-letter">
+            <h3 class="letter-head" data-i18n="letterHead">Bismillahir Rahmanir Rahim</h3>
+            <p class="letter-body" data-i18n="letterBody">
+              With gratitude to Almighty Allah and the prayers of our elders, our families joyfully invite
+              you to grace the Nikah &amp; wedding of <strong>Shanto &amp; Shammi</strong> on
+              <strong>Friday, 15 January 2027</strong> in Diashur, Barishal, and to share in our
+              Walimah reception on <strong>Sunday, 17 January 2027</strong> in Dhanmondi, Dhaka.
+            </p>
+            <p class="letter-sign" data-i18n="letterSign">With Warmest Duas, Our Families</p>
+          </div>
+
+          <div class="env-flap-left"></div>
+          <div class="env-flap-right"></div>
+          <div class="env-flap-bottom"></div>
+          <div class="env-flap-top"></div>
+
+          <div class="env-seal"><span>S ♥ S</span></div>
+        </div>
         <p class="envelope-note" id="envelopeNote" data-i18n="tapSeal">TAP ENVELOPE TO OPEN</p>
       </div>
     </section>
