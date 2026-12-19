@@ -440,3 +440,24 @@ body {
 .site-footer { text-align: center; padding: 38px 12px 16px; }
 .footer-quote { margin: 20px 0 6px; font-style: italic; font-size: 20px; color: var(--ink); }
 .footer-meta { margin: 0; color: var(--muted); font-size: 15px; }
+.cover-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+  background:
+    radial-gradient(rgba(199, 154, 43, 0.22) 1px, transparent 1px),
+    linear-gradient(180deg, #fceef2 0%, #f6e4e9 55%, #fbf1f3 100%) !important;
+  background-size: 26px 26px, 100% 100% !important;
+}
+
+.cover-screen .book-stage {
+  width: min(390px, 100%) !important;
+  margin: 0 auto !important;
+  perspective: 1800px !important;
+}
