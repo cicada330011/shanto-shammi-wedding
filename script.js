@@ -1,14 +1,20 @@
 const RSVP_WHATSAPP_NUMBER = "8801641381288"; // Replace with your WhatsApp number (no '+' sign)
 const WEDDING_DATE = new Date("2027-01-15T14:00:00+06:00").getTime();
+const BG_MUSIC_VOLUME = 0.3; // 30% volume
 
 document.getElementById("waDisplayNum").textContent = `(${RSVP_WHATSAPP_NUMBER})`;
 
 let selectedStatus = "Joyfully Attending";
 const audio = document.getElementById("bgAudio");
 
-// Start music immediately when opening the invitation, then flip the 3D LOVE book
+if (audio) {
+  audio.volume = BG_MUSIC_VOLUME;
+}
+
+// Start music immediately at 30% volume when opening the invitation, then flip the 3D LOVE book
 document.getElementById("openCoverBtn").addEventListener("click", () => {
   if (audio && audio.paused) {
+    audio.volume = BG_MUSIC_VOLUME;
     audio.play().catch(() => {});
   }
   const cover = document.getElementById("coverScreen");
