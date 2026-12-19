@@ -1,6 +1,6 @@
 const RSVP_WHATSAPP_NUMBER = "8801641381288"; // Replace with your WhatsApp number (no '+' sign)
 const WEDDING_DATE = new Date("2027-01-15T14:00:00+06:00").getTime();
-const BG_MUSIC_VOLUME = 0.3; // 5% volume
+const BG_MUSIC_VOLUME = 0.3; // 2% volume
 
 document.getElementById("waDisplayNum").textContent = `(${RSVP_WHATSAPP_NUMBER})`;
 
@@ -11,7 +11,7 @@ if (audio) {
   audio.volume = BG_MUSIC_VOLUME;
 }
 
-// Start music immediately at 5% volume when opening the invitation, then flip the 3D LOVE book
+// Start music immediately at 2% volume when opening the invitation, then flip the 3D LOVE book
 document.getElementById("openCoverBtn").addEventListener("click", () => {
   if (audio && audio.paused) {
     audio.volume = BG_MUSIC_VOLUME;
