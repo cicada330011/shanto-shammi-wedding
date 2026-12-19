@@ -1,4 +1,4 @@
-const RSVP_WHATSAPP_NUMBER = "+8801641381288"; // '+' ছাড়া নিজের WhatsApp নম্বর দিন
+const RSVP_WHATSAPP_NUMBER = "8801641381288"; // '+' ছাড়া নিজের WhatsApp নম্বর দিন
 const WEDDING_DATE = new Date("2027-01-15T14:00:00+06:00").getTime();
 
 document.getElementById("waDisplayNum").textContent = `(${RSVP_WHATSAPP_NUMBER})`;
@@ -137,17 +137,12 @@ function finishPull() {
   if (!isDragging) return;
   isDragging = false;
   tasselHandle.style.transform = "";
-  if (Math.abs(dragDeltaY) >= 26) {
-    setTasselState(!isTasselOpen);
-  } else {
-    setTasselState(!isTasselOpen);
-  }
+  setTasselState(!isTasselOpen);
   dragDeltaY = 0;
 }
 tasselHandle.addEventListener("pointerup", finishPull);
 tasselHandle.addEventListener("pointercancel", finishPull);
 
-// Language toggle
 function applyLanguage(lang) {
   currentLang = lang;
   document.documentElement.lang = lang;
@@ -166,7 +161,6 @@ document.getElementById("langBtn").addEventListener("click", () => {
   applyLanguage(currentLang === "en" ? "bn" : "en");
 });
 
-// Envelope toggle
 const envelopeStage = document.getElementById("envelopeStage");
 const envelopeNote = document.getElementById("envelopeNote");
 document.getElementById("envelopeToggle").addEventListener("click", (e) => {
@@ -175,7 +169,6 @@ document.getElementById("envelopeToggle").addEventListener("click", (e) => {
   envelopeNote.textContent = isOpen ? I18N[currentLang].tapClose : I18N[currentLang].tapSeal;
 });
 
-// Countdown
 function updateCountdown() {
   const diff = Math.max(0, WEDDING_DATE - Date.now());
   const d = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -190,7 +183,6 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// Audio
 const audio = document.getElementById("bgAudio");
 const audioBtn = document.getElementById("audioBtn");
 function updateAudioBtn() {
@@ -202,7 +194,6 @@ audioBtn.addEventListener("click", () => {
   updateAudioBtn();
 });
 
-// RSVP choice buttons
 document.querySelectorAll(".choice-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("active"));
@@ -211,7 +202,6 @@ document.querySelectorAll(".choice-btn").forEach((btn) => {
   });
 });
 
-// RSVP submit
 document.getElementById("rsvpForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("guestName").value.trim() || "Guest";
@@ -220,7 +210,6 @@ document.getElementById("rsvpForm").addEventListener("submit", (e) => {
   window.open(`https://wa.me/${RSVP_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
 
-// Share link
 document.getElementById("shareBtn").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(window.location.href);
