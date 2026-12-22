@@ -413,10 +413,66 @@ body {
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
 }
-.letter-head { margin: 0 0 6px; color: var(--gold); font-size: 19px; }
-.letter-body { margin: 0 0 8px; font-size: 14px; line-height: 1.42; color: var(--muted); }
-.letter-sign { margin: 0; font-style: italic; font-weight: 700; font-size: 14px; }
+.letter-head {
+  margin: 0 0 8px;
+  color: #b47384;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
 
+.letter-body {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #5a323c;
+  font-weight: 500;
+}
+
+.letter-join {
+  display: inline-block;
+  font-style: italic;
+  color: #9e6b78;
+  font-size: 13.5px;
+  margin: 1px 0;
+}
+
+.letter-parents {
+  color: #3a1922;
+  font-weight: 700;
+  background: linear-gradient(transparent 62%, rgba(245, 221, 227, 0.85) 62%);
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+.letter-couple {
+  color: #2b0f17;
+  font-weight: 700;
+  font-size: 15.5px;
+  text-decoration: underline;
+  text-decoration-color: rgba(199, 139, 153, 0.65);
+  text-underline-offset: 3px;
+}
+
+.letter-date {
+  display: inline-block;
+  margin-top: 3px;
+  color: #6b3342;
+  font-weight: 700;
+  background: #fdf0f4;
+  border: 1px solid #e7c6ce;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 13.5px;
+}
+
+.letter-sign {
+  margin: 0;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 15px;
+  color: #4a232d;
+}
 .env-flap-left,
 .env-flap-right,
 .env-flap-bottom {
