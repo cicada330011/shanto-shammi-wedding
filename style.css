@@ -33,7 +33,7 @@ body {
   position: relative;
 }
 
-/* Falling Hearts & Stars (Sides Only) */
+/* Falling Hearts & Stars */
 .falling-layer {
   position: fixed;
   inset: 0;
@@ -42,15 +42,41 @@ body {
   overflow: hidden;
 }
 
+.falling-item {
+  position: fixed;
+  top: -40px;
+  pointer-events: none;
+  user-select: none;
+  animation: fallDown linear forwards;
+}
+
+@keyframes fallDown {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(110vh) rotate(320deg);
+    opacity: 0;
+  }
+}
+
 /* Cover Screen */
 .cover-screen {
-  position: relative;
+  position: fixed;
+  inset: 0;
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 28px 16px;
-  z-index: 20;
+  padding: 24px 16px;
+  z-index: 30;
   background: radial-gradient(circle at top, #fff6f7 0%, #f5e5e9 65%, #eed8de 100%);
   transition: opacity 0.65s ease, visibility 0.65s ease;
 }
@@ -59,15 +85,13 @@ body {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  position: absolute;
-  inset: 0;
 }
 
 .love-book-stage {
   position: relative;
   width: min(92vw, 480px);
   aspect-ratio: 520 / 480;
-  perspective: 1400px;
+  perspective: 1500px;
 }
 
 .love-book-inner,
@@ -80,7 +104,7 @@ body {
 .love-book-inner {
   display: grid;
   place-items: center;
-  background: rgba(255, 253, 249, 0.9);
+  background: rgba(255, 253, 249, 0.95);
   box-shadow: var(--shadow-soft);
 }
 
@@ -128,7 +152,7 @@ body {
   bottom: 12%;
   width: 10px;
   border-radius: 999px;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.6), rgba(110, 48, 63, 0.35));
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.65), rgba(110, 48, 63, 0.38));
   z-index: 3;
   pointer-events: none;
 }
@@ -213,7 +237,7 @@ body {
   z-index: 5;
   width: min(94vw, 680px);
   margin: 0 auto;
-  padding: 36px 0 72px;
+  padding: 36px 0 88px;
   display: flex;
   flex-direction: column;
   gap: 28px;
@@ -278,22 +302,23 @@ body {
 }
 
 .parents {
-  color: #3d242b;
+  color: #2b161d;
   font-size: 1.08rem;
   line-height: 1.65;
-  font-weight: 500;
+  font-weight: 600;
   margin: 6px 0 0;
+  opacity: 1;
 }
 
 .parents strong {
-  color: #1f0d13;
+  color: #19090e;
   font-weight: 700;
 }
 
 .parent-label {
-  color: #8f5666;
+  color: #8b4f60;
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.03em;
   margin-right: 4px;
 }
@@ -335,6 +360,10 @@ body {
   color: var(--ink-soft);
 }
 
+.tight-sub {
+  margin-bottom: 18px;
+}
+
 /* Tassel Reveal */
 .tassel-stage {
   display: flex;
@@ -350,6 +379,11 @@ body {
   background: linear-gradient(180deg, #fffdf9 0%, #faeff2 100%);
   cursor: pointer;
   color: var(--ink-dark);
+}
+
+.cal-icon {
+  font-size: 1.8rem;
+  margin-bottom: 6px;
 }
 
 .tassel-open {
@@ -381,6 +415,17 @@ body {
   margin: 12px 0 4px;
 }
 
+.gold-line-text {
+  color: var(--gold-accent);
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.venue-line {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
 .hairline {
   border: 0;
   border-top: 1px solid var(--border-rose);
@@ -395,6 +440,11 @@ body {
   flex-direction: column;
   align-items: center;
   padding: 0;
+  transition: transform 0.35s ease;
+}
+
+.tassel-stage.is-revealed .silk-tassel {
+  transform: translateY(10px);
 }
 
 .cord {
@@ -461,58 +511,121 @@ body {
   color: var(--ink-soft);
 }
 
+.stack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
 /* Envelope & Wax Seal */
 .envelope-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
 }
 
 .env-box {
   position: relative;
-  width: min(100%, 420px);
-  min-height: 310px;
+  width: min(100%, 440px);
+  min-height: 320px;
   border-radius: 20px;
   background: var(--bg-blush);
   border: 1.5px solid var(--gold-accent);
   padding: 26px 20px;
   cursor: pointer;
   overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #f8ecef 0%, #eedce2 100%);
+  z-index: 1;
 }
 
 .env-letter {
   position: relative;
   z-index: 2;
+  width: 100%;
   background: var(--card-white);
   border: 1px solid var(--border-rose);
   border-radius: 16px;
-  padding: 22px 18px;
+  padding: 24px 20px;
   text-align: center;
+  transform: translateY(18px);
+  opacity: 0.92;
+  transition: transform 0.55s ease, opacity 0.55s ease;
+}
+
+.envelope-stage.is-open .env-letter {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.env-flap-left,
+.env-flap-right,
+.env-flap-bottom {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.55s ease;
+}
+
+.env-flap-left {
+  inset: 0 auto 0 0;
+  width: 52%;
+  background: linear-gradient(135deg, rgba(198, 131, 147, 0.35), transparent 75%);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.env-flap-right {
+  inset: 0 0 0 auto;
+  width: 52%;
+  background: linear-gradient(225deg, rgba(198, 131, 147, 0.35), transparent 75%);
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+.env-flap-bottom {
+  inset: auto 0 0 0;
+  height: 48%;
+  background: linear-gradient(0deg, rgba(184, 140, 58, 0.22), transparent 85%);
+  clip-path: polygon(0 100%, 50% 18%, 100% 100%);
+}
+
+.envelope-stage.is-open .env-flap-left,
+.envelope-stage.is-open .env-flap-right,
+.envelope-stage.is-open .env-flap-bottom {
+  opacity: 0;
+  transform: scale(0.96);
 }
 
 .letter-head {
   margin: 0 0 10px;
   color: var(--gold-accent);
-  font-size: 1.35rem;
+  font-size: 1.4rem;
 }
 
 .letter-body {
   margin: 0 0 12px;
-  font-size: 1.08rem;
-  line-height: 1.65;
-  color: #3d242b;
+  font-size: 1.1rem;
+  line-height: 1.68;
+  color: #2b161d;
 }
 
 .letter-sign {
   margin: 0;
   font-style: italic;
   color: var(--rose-deep);
+  font-weight: 600;
 }
 
 .wax-seal-btn {
-  width: 68px;
-  height: 68px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   border: 2px solid #f2d99b;
   background: radial-gradient(circle at 35% 30%, #d8ac53, #9e7122);
@@ -521,16 +634,105 @@ body {
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 10px 22px rgba(105, 69, 14, 0.28);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.wax-seal-btn:hover {
+  transform: scale(1.05);
 }
 
 .envelope-stage.is-open .wax-seal-btn {
-  opacity: 0.65;
+  opacity: 0.72;
+}
+
+/* Events & Cards */
+.event-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.event-card {
+  background: var(--bg-blush);
+  border: 1px solid var(--border-rose);
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.event-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.event-card-body {
+  padding: 18px 20px;
+}
+
+.event-card-body h3 {
+  margin: 0 0 6px;
+  font-size: 1.45rem;
+}
+
+.event-card-body p {
+  margin: 4px 0;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+/* RSVP & Form */
+.rsvp-form {
+  display: grid;
+  gap: 12px;
+  max-width: 460px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-rose);
+  background: #fff;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: var(--ink-dark);
+}
+
+/* Floating Audio Button */
+.audio-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 40;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-accent);
+  background: var(--card-white);
+  color: var(--ink-dark);
+  font-family: "Cinzel", serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(36, 17, 23, 0.16);
 }
 
 @media (max-width: 520px) {
   .arch-card,
   .block-section {
     padding: 28px 16px;
+  }
+
+  .arch-card {
+    border-top-left-radius: 160px;
+    border-top-right-radius: 160px;
+    padding-top: 44px;
   }
 
   .cd-row {
