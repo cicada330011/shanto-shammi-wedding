@@ -596,16 +596,76 @@ body {
 /* Events & Cards */
 .event-stack { display: flex; flex-direction: column; gap: 18px; }
 .gold-event-card {
-  position: relative; overflow: hidden;
-  background: var(--paper); border: 1.5px solid var(--gold);
-  border-radius: 20px; padding: 24px 20px; text-align: left;
-  box-shadow: 0 10px 26px rgba(74, 35, 45, 0.06);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(201, 157, 68, 0.11), transparent 42%),
+    linear-gradient(180deg, #fffdfb 0%, #fdf6f8 100%);
+  border: 1.5px solid #d5a7b2;
+  border-radius: 22px;
+  padding: 24px 22px;
+  text-align: left;
+  box-shadow: 0 14px 32px rgba(74, 35, 45, 0.08);
 }
 .card-top-bar { position: absolute; inset: 0 0 auto 0; height: 7px; background: linear-gradient(90deg, var(--blush), var(--gold), var(--blush)); }
 .card-meta-row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
-.spark { font-size: 20px; }
-.gold-event-card h3 { margin: 12px 0 10px; font-size: 28px; color: var(--ink); }
-.info-list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; font-size: 17px; color: var(--muted); }
+.gold-event-card .pink-pill {
+  background: #f8e6ec;
+  border: 1px solid #d8a956;
+  color: #8c5d22;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+.spark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fdf2f5;
+  border: 1px solid #d8a956;
+  color: #a47628;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(164, 118, 40, 0.12);
+}
+.gold-event-card h3 {
+  margin: 14px 0 12px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.85rem, 5vw, 2.25rem);
+  line-height: 1.15;
+  background: linear-gradient(135deg, #3b1922 0%, #7d3e50 62%, #b88935 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 10px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #6d4c55;
+}
+.info-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.info-icon {
+  color: #b48531;
+  font-size: 13px;
+  flex: 0 0 auto;
+}
+.info-list strong {
+  color: #3d1d26;
+  font-weight: 700;
+}
 .event-art { margin: 0 0 14px; }
 .event-art img.portrait-safe {
   width: 100%;
@@ -619,8 +679,14 @@ body {
 .card-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 .view-loc-btn {
   flex: 1; min-width: 180px; text-align: center; text-decoration: none;
-  padding: 13px 18px; border-radius: 999px; border: 1.5px solid var(--gold-soft);
-  background: var(--paper); color: var(--ink); font-size: 17px; font-weight: 600;
+  padding: 13px 18px; border-radius: 999px; border: 1.5px solid #d6a652;
+  background: #fffdfb; color: var(--ink); font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px; letter-spacing: 0.4px; font-weight: 600;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.view-loc-btn:hover {
+  background: #f8e8ed;
+  transform: translateY(-1px);
 }
 .venue-card { text-align: center; }
 
