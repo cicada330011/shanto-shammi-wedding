@@ -544,44 +544,52 @@ body {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 92% 10%, rgba(201, 157, 68, 0.11), transparent 42%),
-    linear-gradient(180deg, #fffdfb 0%, #fdf6f8 100%);
+    radial-gradient(circle at 92% 10%, rgba(201, 157, 68, 0.13), transparent 45%),
+    linear-gradient(180deg, #fffdfb 0%, #fdf5f7 100%);
   border: 1.5px solid #d5a7b2;
   border-radius: 22px;
   padding: 24px 22px;
   text-align: left;
   box-shadow: 0 14px 32px rgba(74, 35, 45, 0.08);
 }
-.card-top-bar { position: absolute; inset: 0 0 auto 0; height: 7px; background: linear-gradient(90deg, var(--blush), var(--gold), var(--blush)); }
+.card-top-bar { position: absolute; inset: 0 0 auto 0; height: 7px; background: linear-gradient(90deg, var(--blush), #c99d44, var(--blush)); }
 .card-meta-row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
 .gold-event-card .pink-pill {
   background: #f8e6ec;
-  border: 1px solid #d8a956;
+  border: 1px solid #d4a44e;
   color: #8c5d22;
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 11px;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 .spark {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #fdf2f5;
-  border: 1px solid #d8a956;
-  color: #a47628;
-  font-size: 16px;
-  box-shadow: 0 4px 12px rgba(164, 118, 40, 0.12);
+  background: #fffdfb;
+  border: 1.3px solid #cfa049;
+  color: #c79a2b;
+  box-shadow: 0 6px 14px rgba(199, 154, 43, 0.14);
+}
+.spark svg {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 .gold-event-card h3 {
-  margin: 14px 0 12px;
+  margin: 14px 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(201, 157, 68, 0.28);
   font-family: "Playfair Display", Georgia, serif;
   font-style: italic;
   font-weight: 700;
-  font-size: clamp(1.85rem, 5vw, 2.25rem);
-  line-height: 1.15;
-  background: linear-gradient(135deg, #3b1922 0%, #7d3e50 62%, #b88935 100%);
+  font-size: clamp(1.95rem, 5.4vw, 2.38rem);
+  line-height: 1.12;
+  letter-spacing: 0.015em;
+  background: linear-gradient(135deg, #3b1922 0%, #7d3e50 60%, #b88935 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -589,27 +597,45 @@ body {
 .info-list {
   list-style: none;
   padding: 0;
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   display: grid;
-  gap: 10px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: #6d4c55;
+  gap: 12px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18.5px;
+  line-height: 1.42;
+  color: #5a323c;
 }
 .info-list li {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  align-items: center;
+  gap: 12px;
 }
 .info-icon {
-  color: #b48531;
-  font-size: 13px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: #fdf6e8;
+  border: 1px solid rgba(201, 157, 68, 0.45);
+  color: #c79a2b;
+  display: grid;
+  place-items: center;
   flex: 0 0 auto;
 }
+.info-icon svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
 .info-list strong {
-  color: #3d1d26;
+  font-family: "Playfair Display", Georgia, serif;
+  color: #3a1922;
   font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.info-list em {
+  font-style: italic;
+  color: #6b3b48;
+  font-weight: 600;
 }
 .event-art { margin: 0 0 14px; }
 .event-art img.portrait-safe {
@@ -619,19 +645,45 @@ body {
   object-fit: cover;
   object-position: center 12%;
   border-radius: 14px;
+  border: 1px solid rgba(201, 157, 68, 0.35);
   display: block;
 }
 .card-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 .view-loc-btn {
-  flex: 1; min-width: 180px; text-align: center; text-decoration: none;
-  padding: 13px 18px; border-radius: 999px; border: 1.5px solid #d6a652;
-  background: #fffdfb; color: var(--ink); font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 14px; letter-spacing: 0.4px; font-weight: 600;
-  transition: transform 0.2s ease, background 0.2s ease;
+  flex: 1;
+  min-width: 180px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  padding: 13px 18px;
+  border-radius: 999px;
+  border: 1.5px solid #cfa049;
+  background: linear-gradient(180deg, #fffdfb 0%, #fcf4f6 100%);
+  color: #4a232d;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 .view-loc-btn:hover {
   background: #f8e8ed;
   transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(199, 154, 43, 0.14);
+}
+.btn-ico {
+  width: 16px;
+  height: 16px;
+  color: #c79a2b;
+  display: grid;
+  place-items: center;
+}
+.btn-ico svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 .venue-card { text-align: center; }
 
