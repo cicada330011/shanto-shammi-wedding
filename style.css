@@ -280,7 +280,6 @@ body {
   position: relative;
   padding: 6px 8px;
 }
-
 .person-block h3 {
   margin: 0;
   font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
@@ -295,7 +294,6 @@ body {
   color: transparent;
   text-shadow: 0 10px 24px rgba(125, 62, 80, 0.12);
 }
-
 .person-block h3::after {
   content: "";
   display: block;
@@ -304,7 +302,6 @@ body {
   margin: 10px auto 8px;
   background: linear-gradient(90deg, transparent, #c79a43, #d89aa8, transparent);
 }
-
 .role-italic {
   margin: 2px 0 6px;
   font-family: "Playfair Display", Georgia, serif;
@@ -313,7 +310,6 @@ body {
   letter-spacing: 0.08em;
   color: #9e6272;
 }
-
 .parents {
   margin: 0;
   font-family: "Plus Jakarta Sans", "Cormorant Garamond", Georgia, serif;
@@ -323,13 +319,11 @@ body {
   color: #46252e;
   letter-spacing: 0.015em;
 }
-
 .parents strong,
 .parents-name {
   color: #2b1118;
   font-weight: 700;
 }
-
 .amp-badge {
   position: relative;
   width: 64px;
@@ -349,7 +343,6 @@ body {
   font-weight: 700;
   color: #9e7423;
 }
-
 .scroll-hint { display: inline-block; margin-top: 22px; text-decoration: none; color: var(--gold); letter-spacing: 2px; font-size: 12px; font-weight: 700; }
 
 /* Pull to Reveal Tassel */
@@ -437,7 +430,6 @@ body {
   flex-direction: column;
   align-items: center;
 }
-
 .env-box {
   position: relative;
   width: 100%;
@@ -450,7 +442,6 @@ body {
   overflow: visible;
   perspective: 1200px;
 }
-
 .env-back {
   position: absolute;
   inset: 0;
@@ -458,7 +449,6 @@ body {
   background: linear-gradient(180deg, #f9e2e8, #f3ced8);
   z-index: 1;
 }
-
 .env-letter {
   position: absolute;
   left: 5%;
@@ -475,48 +465,6 @@ body {
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
 }
-
-.letter-head {
-  margin: 0 0 12px;
-  font-family: "Playfair Display", Georgia, serif;
-  color: #b8921e;
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-}
-
-.letter-body {
-  margin: 0 0 14px;
-  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
-  font-size: 13.8px;
-  line-height: 1.68;
-  color: #7a565d;
-  font-weight: 400;
-}
-
-.letter-join {
-  display: inline-block;
-  color: #8b6c74;
-  font-size: 13.5px;
-  margin: 2px 0;
-}
-
-.letter-parents,
-.letter-couple,
-.letter-date {
-  color: #6d3e49;
-  font-weight: 700;
-}
-
-.letter-sign {
-  margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-weight: 700;
-  font-size: 14.5px;
-  color: #4a232d;
-}
-
 .env-flap-left,
 .env-flap-right,
 .env-flap-bottom {
@@ -539,7 +487,6 @@ body {
   clip-path: polygon(0 100%, 50% 54%, 100% 100%);
   box-shadow: inset 0 1px 0 rgba(199, 139, 153, 0.35);
 }
-
 .env-flap-top {
   position: absolute;
   inset: 0;
@@ -551,7 +498,6 @@ body {
   z-index: 4;
   pointer-events: none;
 }
-
 .env-seal {
   position: absolute;
   left: 50%;
@@ -571,7 +517,6 @@ body {
   font-size: 15px;
   transition: transform 0.35s ease, opacity 0.3s ease;
 }
-
 .envelope-stage.open .env-flap-top {
   transform: rotateX(180deg);
   opacity: 0.15;
@@ -741,16 +686,8 @@ body {
 .footer-quote { margin: 18px 0 6px; font-style: italic; font-size: 20px; color: var(--ink); }
 .footer-meta { margin: 0; color: var(--muted); font-size: 15px; }
 
-/* Scroll Reveal Animation (Fade Up) */
+/* Scroll Reveal Animation (Always visible fallback if JS observer hasn't fired) */
 .reveal-item {
-  opacity: 0;
-  transform: translateY(34px);
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-.reveal-item.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
