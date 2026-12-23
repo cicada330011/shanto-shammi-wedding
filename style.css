@@ -776,3 +776,16 @@ body {
   box-shadow: 0 6px 16px rgba(74, 35, 45, 0.18);
 }
 .music-btn[hidden], #guestField[hidden] { display: none; }
+
+/* Parents names */
+.parents { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 6px auto 0; padding: 12px 10px; max-width: 300px; border-top: 1px solid rgba(201,157,68,0.55); border-bottom: 1px solid rgba(201,157,68,0.55); background: linear-gradient(90deg, transparent, rgba(249,230,235,0.7), transparent); }
+.parents .parents-name { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.4rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.02em; color: #5a2b38; }
+.parents-amp { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.15rem; line-height: 1; color: #b08630; }
+
+/* Silk tassel */
+.tassel-swing { display: block; transform-origin: 50% 0; animation: tassel-sway 3.2s ease-in-out infinite; filter: drop-shadow(0 6px 5px rgba(74,35,45,0.22)); }
+.tassel-swing svg { display: block; overflow: visible; }
+.tassel-silk { transform-origin: 40px 60px; animation: tassel-silk 3.2s ease-in-out -0.5s infinite; }
+.silk-tassel { touch-action: none; }
+@keyframes tassel-sway { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(-7deg); } }
+@keyframes tassel-silk { 0%, 100% { transform: rotate(3.5deg); } 50% { transform: rotate(-3.5deg); } }
