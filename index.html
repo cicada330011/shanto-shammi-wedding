@@ -137,6 +137,7 @@
   </div>
 
   <!-- Background Audio -->
+  <button type="button" class="music-btn" id="musicBtn" hidden></button>
   <audio id="bgAudio" loop preload="auto" src="assets/bg-music.mp3"></audio>
 
   <main class="sheet-wrap" id="top">
@@ -237,14 +238,14 @@
             <h3 style="margin:0 0 14px;font-family:'Playfair Display',Georgia,serif;font-size:21px;font-weight:700;color:#b8921e;letter-spacing:0.2px;text-align:center;">With Joy &amp; Gratitude</h3>
 
             <p style="margin:0 0 16px;font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;font-size:13.8px;line-height:1.68;color:#7a565d;font-weight:400;text-align:center;">
-              <strong style="color:#6d3e49;font-weight:700;">Md Habibur Rahman &amp; Ranu Rahman</strong><br />
+              <strong style="color:#6d3e49;font-weight:700;">Md. Habibur Rahman &amp; Ranu Rahman</strong><br />
               together with<br />
               <strong style="color:#6d3e49;font-weight:700;">Md. Shawpon &amp; Shahanaj Begum</strong><br />
-              warmly request the honor of your presence<br />
-              and blessings at the wedding of their beloved<br />
+              warmly request the honor of your presence
+              and blessings at the wedding of their beloved
               children,<br />
               <strong style="color:#6d3e49;font-weight:700;">Shanto Islam &amp; Shammi Akter</strong>,<br />
-              on<br />
+              on
               <strong style="color:#6d3e49;font-weight:700;">Friday, 15 January 2027</strong>.
             </p>
 
@@ -290,7 +291,7 @@
                   <path d="M8 2v4M16 2v4M3 9.5h18" />
                 </svg>
               </span>
-              <span class="info-text"><strong>Date:</strong> <em>Sunday, 13 January 2027</em></span>
+              <span class="info-text"><strong>Date:</strong> <em>Wednesday, 13 January 2027</em></span>
             </li>
             <li>
               <span class="info-icon" aria-hidden="true">
@@ -466,13 +467,13 @@
             <button type="button" class="choice-btn active" data-status="Joyfully Attending">
               Joyfully Attending
             </button>
-            <button type="button" class="choice-btn" data-status="Sending Blessings">
+            <button type="button" class="choice-btn" data-status="Sending Duas">
               Sending Duas
             </button>
           </div>
         </div>
 
-        <label class="field-label">
+        <label class="field-label" id="guestField">
           <span>Guests</span>
           <input id="guestCount" type="number" min="1" max="20" value="1" />
         </label>

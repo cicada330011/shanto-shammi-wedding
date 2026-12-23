@@ -1,6 +1,6 @@
 const RSVP_WHATSAPP_NUMBER = "8801641381288"; // Replace with your WhatsApp number (no '+' sign)
 const WEDDING_DATE = new Date("2027-01-15T14:00:00+06:00").getTime();
-const BG_MUSIC_VOLUME = 0.3; // 2% volume
+const BG_MUSIC_VOLUME = 1; // loudness is set inside the mp3 itself (works on iPhone too)
 
 document.getElementById("waDisplayNum").textContent = `(${RSVP_WHATSAPP_NUMBER})`;
 
@@ -22,6 +22,23 @@ document.getElementById("openCoverBtn").addEventListener("click", () => {
   setTimeout(() => {
     cover.classList.add("hidden");
   }, 1150);
+});
+
+// Music on/off button
+const musicBtn = document.getElementById("musicBtn");
+function syncMusicBtn() {
+  musicBtn.textContent = audio.paused ? "🔇" : "🔊";
+  musicBtn.setAttribute("aria-label", audio.paused ? "Play music" : "Stop music");
+}
+musicBtn.addEventListener("click", () => {
+  if (audio.paused) audio.play().catch(() => {});
+  else audio.pause();
+});
+audio.addEventListener("play", syncMusicBtn);
+audio.addEventListener("pause", syncMusicBtn);
+document.getElementById("openCoverBtn").addEventListener("click", () => {
+  syncMusicBtn();
+  musicBtn.hidden = false;
 });
 
 // Pull-to-Reveal Tassel
@@ -108,6 +125,7 @@ document.querySelectorAll(".choice-btn").forEach((btn) => {
     document.querySelectorAll(".choice-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     selectedStatus = btn.getAttribute("data-status");
+    document.getElementById("guestField").hidden = selectedStatus !== "Joyfully Attending";
   });
 });
 
@@ -116,7 +134,7 @@ document.getElementById("rsvpForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("guestName").value.trim() || "Guest";
   const guests = document.getElementById("guestCount").value || "1";
-  const msg = `Assalamu Alaikum! RSVP for Shanto & Shammi Wedding:\nName: ${name}\nAttendance: ${selectedStatus}\nGuests: ${guests}`;
+  const msg = `Assalamu Alaikum! RSVP for Shanto & Shammi Wedding:\nName: ${name}\nAttendance: ${selectedStatus}${selectedStatus === "Joyfully Attending" ? `\nGuests: ${guests}` : ""}`;
   window.open(`https://wa.me/${RSVP_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
 

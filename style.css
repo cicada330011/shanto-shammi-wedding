@@ -761,3 +761,18 @@ body {
   opacity: 1;
   transform: none;
 }
+.music-btn {
+  position: fixed;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 10000;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid #c78b99;
+  background: #fffdf9;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(74, 35, 45, 0.18);
+}
+.music-btn[hidden], #guestField[hidden] { display: none; }
